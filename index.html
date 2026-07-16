@@ -102,6 +102,24 @@ footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
   <div id="fundNote" class="note"></div>
 </div>
 
+<!-- Registrations by month (non-cumulative, stacked, season comparison) -->
+<div class="section">
+  <div class="sec-title">Trip registrations by month — season comparison</div>
+  <div class="tabs" id="regSeasonTabs"></div>
+  <div class="legend" id="regLegend"></div>
+  <div class="chart-wrap" style="height:280px"><canvas id="chartReg"></canvas></div>
+  <p class="note" id="regNote"></p>
+</div>
+
+<!-- Money raised by month, share of month (non-cumulative %) -->
+<div class="section">
+  <div class="sec-title">Money raised by trip — % of each month's total (non-cumulative)</div>
+  <div class="tabs" id="fundPctSeasonTabs"></div>
+  <div class="legend" id="fundPctLegend"></div>
+  <div class="chart-wrap" style="height:280px"><canvas id="chartFundPct"></canvas></div>
+  <p class="note" id="fundPctNote"></p>
+</div>
+
 </div>
 
 <footer>School the World · SSL Season Planning · Data through latest export · Internal use only</footer>
@@ -247,6 +265,149 @@ const fundLegend = document.getElementById('fundLegend');
   fundLegend.appendChild(s);
 });
 buildFundChart('All');
+
+// ---------- Season-relative calendar labels, e.g. season 2026 -> 25-Jun ... 26-Jul ----------
+function seasonCalendarLabels(season){
+  const monthAbbr = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const labels = [];
+  for(let i=0;i<14;i++){
+    // index 0 = Jun of (season-1) ... index 13 = Jul of season
+    const monthNum = (5 + i) % 12; // 0-indexed, 5 = June
+    const yearOffset = Math.floor((5 + i) / 12); // 0 for first year, 1 once we cross into season year
+    const yr = (season - 1 + yearOffset) % 100;
+    labels.push(String(yr).padStart(2,'0') + '-' + monthAbbr[monthNum]);
+  }
+  return labels;
+}
+
+// ---------- Custom plugin: draw stacked-bar totals on top ----------
+const totalLabelPlugin = {
+  id: 'totalLabelPlugin',
+  afterDatasetsDraw(chart, args, opts){
+    if(!opts || !opts.show) return;
+    const {ctx} = chart;
+    const meta0 = chart.getDatasetMeta(0);
+    ctx.save();
+    ctx.font = '600 11px Montserrat, sans-serif';
+    ctx.fillStyle = '#1a1a2e';
+    ctx.textAlign = 'center';
+    meta0.data.forEach((bar, i)=>{
+      let total = 0;
+      chart.data.datasets.forEach(ds=>{ total += (ds.data[i]||0); });
+      if(total <= 0) return;
+      const topMeta = chart.getDatasetMeta(chart.data.datasets.length-1).data[i];
+      const y = topMeta.y - 6;
+      const label = opts.format ? opts.format(total) : total;
+      ctx.fillText(label, bar.x, y);
+    });
+    ctx.restore();
+  }
+};
+Chart.register(totalLabelPlugin);
+
+// ---------- Chart: Trip registrations by month (stacked, season toggle) ----------
+const regCatColors = {Feb:'#182f8c', Mar:'#ff7300', Apr:'#259717', 'Apr RBTV':'#f7ca09', Jul:'#4aa3ff'};
+let regChart;
+function buildRegChart(season){
+  const monthly = RAW.signups[season].monthly;
+  const undated = RAW.signups[season].undated;
+  const cats = ['Feb','Mar','Apr','Apr RBTV','Jul'];
+  const datasets = cats.map(cat=>({
+    label: cat, data: monthly[cat], backgroundColor: regCatColors[cat], stack: 'reg'
+  }));
+  const labels = seasonCalendarLabels(Number(season));
+  if(regChart){
+    regChart.data.labels = labels;
+    regChart.data.datasets = datasets;
+    regChart.update();
+  } else {
+    regChart = new Chart(document.getElementById('chartReg'), {
+      type:'bar',
+      data:{labels, datasets},
+      options:{responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:false}, totalLabelPlugin:{show:true, format:v=>v}},
+        scales:{x:{stacked:true, ticks:{autoSkip:false, font:{size:11}}},
+                y:{stacked:true, beginAtZero:true, ticks:{font:{size:11}}, grace:'10%'}}
+      }
+    });
+  }
+  const totalCount = cats.reduce((a,c)=>a + monthly[c].reduce((x,y)=>x+y,0),0) + Object.values(undated).reduce((a,b)=>a+b,0);
+  const undatedTotal = Object.values(undated).reduce((a,b)=>a+b,0);
+  document.getElementById('regNote').textContent =
+    `${season} season total: ${totalCount} registrations.` +
+    (undatedTotal ? ` ${undatedTotal} of these have no application date on file and aren't shown in a specific month above (mostly Apr RBTV), so monthly bars will undercount slightly vs. the season total.` : '') +
+    ` Only 2025 and 2026 have participant-level rosters with sign-up dates, so 2024 isn't available at this monthly, per-trip detail — the Excel data file's Funnel_Monthly tab has 2024 form-submission volume instead, and the fundraising pivot below covers 2024 at the trip-total level.`;
+}
+const regSeasons = ['2025','2026'];
+const regTabWrap = document.getElementById('regSeasonTabs');
+regSeasons.forEach((season,i)=>{
+  const b = document.createElement('button');
+  b.className = 'tab' + (i===regSeasons.length-1?' active':'');
+  b.textContent = season;
+  b.onclick = ()=>{ document.querySelectorAll('#regSeasonTabs .tab').forEach(t=>t.classList.remove('active')); b.classList.add('active'); buildRegChart(season); };
+  regTabWrap.appendChild(b);
+});
+const regLegend = document.getElementById('regLegend');
+['Feb','Mar','Apr','Apr RBTV','Jul'].forEach(cat=>{
+  const s = document.createElement('span');
+  s.innerHTML = `<span class="leg-sq" style="background:${regCatColors[cat]}"></span>${cat}`;
+  regLegend.appendChild(s);
+});
+buildRegChart('2026');
+
+// ---------- Chart: Money raised by trip, % share of each month (non-cumulative) ----------
+let fundPctChart;
+function buildFundPctChart(season){
+  const monthly = RAW.fundraising[season];
+  const cats = ['Feb','Mar','Apr','Apr RBTV','Jul'];
+  const nMonths = monthly['Feb'].length;
+  const totalsPerMonth = [];
+  for(let i=0;i<nMonths;i++){
+    let t = 0; cats.forEach(c=>t += (monthly[c][i]||0));
+    totalsPerMonth.push(t);
+  }
+  const datasets = cats.map(cat=>({
+    label: cat,
+    data: monthly[cat].map((v,i)=> totalsPerMonth[i] ? (v/totalsPerMonth[i]*100) : null),
+    backgroundColor: regCatColors[cat],
+    stack:'pct'
+  }));
+  const labels = seasonCalendarLabels(Number(season));
+  if(fundPctChart){
+    fundPctChart.data.labels = labels;
+    fundPctChart.data.datasets = datasets;
+    fundPctChart.update();
+  } else {
+    fundPctChart = new Chart(document.getElementById('chartFundPct'), {
+      type:'bar',
+      data:{labels, datasets},
+      options:{responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:false}, totalLabelPlugin:{show:false},
+          tooltip:{callbacks:{label:ctx=> ctx.dataset.label+': '+ (ctx.parsed.y===null?'—':ctx.parsed.y.toFixed(0)+'%')}}},
+        scales:{x:{stacked:true, ticks:{autoSkip:false, font:{size:11}}},
+                y:{stacked:true, min:0, max:100, ticks:{font:{size:11}, callback:v=>v+'%'}}}
+      }
+    });
+  }
+  document.getElementById('fundPctNote').textContent =
+    `Each bar shows what share of that month's total dollars raised came from each trip — e.g. a month that's mostly orange (Mar) means Mar donors were the ones giving that month, not that Mar raised the most overall. Months with $0 raised across all trips are left blank.`;
+}
+const fundPctSeasons = ['2023','2024','2025','2026'];
+const fundPctTabWrap = document.getElementById('fundPctSeasonTabs');
+fundPctSeasons.forEach((season,i)=>{
+  const b = document.createElement('button');
+  b.className = 'tab' + (i===fundPctSeasons.length-1?' active':'');
+  b.textContent = season;
+  b.onclick = ()=>{ document.querySelectorAll('#fundPctSeasonTabs .tab').forEach(t=>t.classList.remove('active')); b.classList.add('active'); buildFundPctChart(season); };
+  fundPctTabWrap.appendChild(b);
+});
+const fundPctLegend = document.getElementById('fundPctLegend');
+['Feb','Mar','Apr','Apr RBTV','Jul'].forEach(cat=>{
+  const s = document.createElement('span');
+  s.innerHTML = `<span class="leg-sq" style="background:${regCatColors[cat]}"></span>${cat}`;
+  fundPctLegend.appendChild(s);
+});
+buildFundPctChart('2026');
 </script>
 </body>
 </html>
