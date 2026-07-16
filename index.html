@@ -4,75 +4,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SSL Season Dashboard — School the World</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#182f8c;
-  --green:#259717;
-  --orange:#ff7300;
-  --yellow:#f7ca09;
-  --purple:#8e44ad;
-  --text:#1a1a2e;
-  --text-muted:#6b7280;
-  --bg:#f8f9fc;
-  --surface:#ffffff;
-  --border:#e5e7eb;
-  --border-light:#f0f1f4;
+  --navy:#182f8c; --green:#259717; --orange:#ff7300; --yellow:#f7ca09;
+  --text:#1a1a2e; --text-muted:#6b7280; --bg:#f8f9fc; --surface:#ffffff;
+  --border:#e5e7eb; --border-light:#f0f1f4;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Open Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
 h1,h2,h3,.sec-title{font-family:'Montserrat',sans-serif}
-
-/* Header */
-.header{background:var(--navy);padding:20px 32px;display:flex;align-items:center;justify-content:space-between}
-.header-title{color:#fff;font-size:18px;font-weight:600;letter-spacing:.01em}
-.header-sub{color:rgba(255,255,255,.65);font-size:12px;margin-top:2px;font-family:'Open Sans',sans-serif}
-.header-badge{background:rgba(255,255,255,.12);color:#fff;font-size:11px;padding:4px 12px;border-radius:20px;font-family:'Open Sans',sans-serif}
-
-/* Layout */
-.container{max-width:960px;margin:0 auto;padding:28px 24px}
-.section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:20px}
+.header{background:var(--navy);padding:18px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.header-title{color:#fff;font-size:18px;font-weight:600}
+.header-sub{color:rgba(255,255,255,.65);font-size:12px;margin-top:2px}
+.header-badge{background:rgba(255,255,255,.12);color:#fff;font-size:11px;padding:4px 12px;border-radius:20px}
+.container{max-width:980px;margin:0 auto;padding:24px 20px}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:18px}
 .sec-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border-light)}
-.divider{height:1px;background:var(--border-light);margin:4px 0 20px}
-
-/* Metric cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:4px}
-.card{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
-.card-label{font-size:11px;color:var(--text-muted);margin-bottom:4px;font-family:'Montserrat',sans-serif;font-weight:500}
-.card-val{font-size:24px;font-weight:600;color:var(--text);font-family:'Montserrat',sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:11px 13px;border-top:3px solid var(--navy)}
+.card-label{font-size:11px;color:var(--text-muted);margin-bottom:4px;font-weight:500}
+.card-val{font-size:22px;font-weight:600;font-family:'Montserrat',sans-serif}
 .card-sub{font-size:11px;color:var(--text-muted);margin-top:3px}
-.flag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:3px;font-weight:600;font-family:'Montserrat',sans-serif}
+.flag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:2px;font-weight:600}
 .flag-warn{background:#fef3c7;color:#92400e}
 .flag-ok{background:#d1fae5;color:#065f46}
 .flag-alert{background:#fee2e2;color:#991b1b}
-.flag-neutral{background:#e5e7eb;color:#374151}
-
-/* Tabs */
 .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.tab{font-size:12px;padding:5px 14px;border:1px solid var(--border);border-radius:20px;cursor:pointer;background:transparent;color:var(--text-muted);font-family:'Open Sans',sans-serif;transition:all .15s}
+.tab{font-size:12px;padding:5px 14px;border:1px solid var(--border);border-radius:20px;cursor:pointer;background:transparent;color:var(--text-muted);transition:all .15s}
 .tab:hover{border-color:var(--navy);color:var(--navy)}
 .tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-
-/* Legend */
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;font-size:12px;color:var(--text-muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px;font-size:12px;color:var(--text-muted)}
 .legend span{display:flex;align-items:center;gap:5px}
 .leg-sq{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
-
-/* Chart */
 .chart-wrap{position:relative;width:100%}
-
-/* Note */
 .note{font-size:12px;color:var(--text-muted);margin-top:10px;padding:8px 12px;background:var(--bg);border-radius:6px;border-left:3px solid var(--border)}
-
-/* Fundraising bars */
-.fund-table{width:100%;border-collapse:collapse;margin-bottom:8px}
-.fund-table td{padding:5px 0;vertical-align:middle}
-.fund-label{font-size:12px;color:var(--text-muted);width:130px;white-space:nowrap;font-family:'Open Sans',sans-serif}
-.fund-bar-cell{width:100%;padding:4px 0 4px 10px}
-.fund-pct{font-size:12px;font-weight:600;width:44px;text-align:right;padding-left:10px;white-space:nowrap;font-family:'Montserrat',sans-serif}
-.fund-meta{font-size:11px;color:var(--text-muted);width:150px;text-align:right;padding-left:10px;white-space:nowrap}
-
-footer{text-align:center;padding:24px;font-size:11px;color:var(--text-muted)}
+footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
 </style>
 </head>
 <body>
@@ -80,304 +47,206 @@ footer{text-align:center;padding:24px;font-size:11px;color:var(--text-muted)}
 <div class="header">
   <div>
     <div class="header-title">SSL Season Dashboard</div>
-    <div class="header-sub">School the World · Sign-ups, funnel, and fundraising · Updated April 6, 2026</div>
+    <div class="header-sub">School the World · Sign-ups, funnel &amp; fundraising · Actuals only</div>
   </div>
   <div class="header-badge">Internal planning</div>
 </div>
 
 <div class="container">
 
-<!-- Signup summary cards -->
+<!-- KPI cards -->
 <div class="section">
-  <div class="sec-title">2026 season — sign-ups vs. 2025 (2026 through Mar; 2025 full season)</div>
-  <div class="cards">
-    <div class="card"><div class="card-label">Feb trip</div><div class="card-val">31</div><div class="card-sub">vs 45 in 2025 <span class="flag flag-warn">−31%</span></div></div>
-    <div class="card"><div class="card-label">Mar trip</div><div class="card-val">5</div><div class="card-sub">vs 3 in 2025 <span class="flag flag-ok">+67%</span></div></div>
-    <div class="card"><div class="card-label">Apr (other)</div><div class="card-val">24</div><div class="card-sub">vs 54 in 2025 <span class="flag flag-warn">−56%</span></div></div>
-    <div class="card"><div class="card-label">Apr (Cohasset)</div><div class="card-val">18</div><div class="card-sub">no 2025 comp <span class="flag flag-neutral">new</span></div></div>
-    <div class="card"><div class="card-label">Apr (RBTV)</div><div class="card-val">30</div><div class="card-sub">new 2026 group <span class="flag flag-neutral">new</span></div></div>
-    <div class="card"><div class="card-label">Jul trip</div><div class="card-val">23</div><div class="card-sub">vs 98 full 2025 <span class="flag flag-alert">−77%</span></div></div>
-  </div>
+  <div class="sec-title">2026 season sign-ups — through latest data (vs. 2025 same trips)</div>
+  <div class="cards" id="kpiCards"></div>
 </div>
 
-<!-- Pace chart with tabs -->
+<!-- Sign-up pacing -->
 <div class="section">
-  <div class="sec-title">Cumulative sign-up pace — 2025 vs 2026 vs Natalie forecast (Jun–Mar)</div>
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab(this,'all')">All trips</button>
-    <button class="tab" onclick="switchTab(this,'feb')">Feb</button>
-    <button class="tab" onclick="switchTab(this,'apr')">Apr</button>
-    <button class="tab" onclick="switchTab(this,'jul')">Jul</button>
-  </div>
+  <div class="sec-title">Cumulative sign-up pace by trip — 2025 vs 2026 (season month)</div>
+  <div class="tabs" id="signupTabs"></div>
   <div class="legend">
-    <span><span class="leg-sq" style="background:#182f8c"></span>2025 actuals</span>
-    <span><span class="leg-sq" style="background:#259717"></span>2026 actuals</span>
-    <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;border-top:2px dashed #aaa;display:inline-block"></span>Natalie 2026 forecast</span>
+    <span><span class="leg-sq" style="background:#182f8c"></span>2025</span>
+    <span><span class="leg-sq" style="background:#259717"></span>2026</span>
   </div>
-  <div class="chart-wrap" style="height:280px"><canvas id="chartPace"></canvas></div>
-  <div id="paceNote" class="note"></div>
-</div>
-
-<!-- Page visits -->
-<div class="section">
-  <div class="sec-title">SSL page visits — season over season (Jun–Mar)</div>
-  <div class="legend">
-    <span><span class="leg-sq" style="background:#182f8c"></span>2024 season</span>
-    <span><span class="leg-sq" style="background:#259717"></span>2025 season</span>
-    <span><span class="leg-sq" style="background:#ff7300"></span>2026 season</span>
-  </div>
-  <div class="chart-wrap" style="height:240px"><canvas id="chartVisits"></canvas></div>
-  <p class="note">Full-season totals (Jun–Mar): 2024 = 14,220 · 2025 = 10,598 · 2026 = 9,111. Top-of-funnel traffic has been declining year-over-year. Oct 2026 spike (2,076) is the highest single month across all three seasons.</p>
-</div>
-
-<!-- Form submissions -->
-<div class="section">
-  <div class="sec-title">Interest form submissions — season over season (Jun–Mar)</div>
-  <div class="legend">
-    <span><span class="leg-sq" style="background:#182f8c"></span>2024 season</span>
-    <span><span class="leg-sq" style="background:#259717"></span>2025 season</span>
-    <span><span class="leg-sq" style="background:#ff7300"></span>2026 season</span>
-  </div>
-  <div class="chart-wrap" style="height:240px"><canvas id="chartSubs"></canvas></div>
-  <p class="note">Jun–Mar totals: 2024 = 173 · 2025 = 137 · 2026 = 136. Submissions roughly flat with 2025 despite lower traffic — conversion rate may be improving slightly. 2024 was notably stronger across most months.</p>
+  <div class="chart-wrap" style="height:260px"><canvas id="chartSignups"></canvas></div>
+  <div id="signupNote" class="note"></div>
 </div>
 
 <!-- Funnel -->
 <div class="section">
-  <div class="sec-title">Form impressions vs. submissions — 2026 season (Jun–Mar)</div>
+  <div class="sec-title">SSL page visits — season over season (Jun–Jun)</div>
   <div class="legend">
-    <span><span class="leg-sq" style="background:#182f8c;opacity:.35"></span>Form impressions (left axis)</span>
+    <span><span class="leg-sq" style="background:#182f8c"></span>2024</span>
+    <span><span class="leg-sq" style="background:#259717"></span>2025</span>
+    <span><span class="leg-sq" style="background:#ff7300"></span>2026</span>
+  </div>
+  <div class="chart-wrap" style="height:220px"><canvas id="chartVisits"></canvas></div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Interest form impressions vs. submissions — 2026 season</div>
+  <div class="legend">
+    <span><span class="leg-sq" style="background:#182f8c;opacity:.35"></span>Impressions (left axis)</span>
     <span><span class="leg-sq" style="background:#ff7300"></span>Submissions (right axis)</span>
   </div>
-  <div class="chart-wrap" style="height:240px"><canvas id="chartFunnel"></canvas></div>
-  <p class="note">March had the highest submission count (23) of any month despite moderate impressions. Oct drove the most impressions (183) but converted less efficiently.</p>
+  <div class="chart-wrap" style="height:220px"><canvas id="chartFunnel"></canvas></div>
+  <p class="note" id="funnelNote"></p>
 </div>
 
-<!-- Fundraising bars -->
+<!-- Fundraising -->
 <div class="section">
-  <div class="sec-title">Fundraising progress vs. trip targets — through April 6, 2026</div>
-  <p style="font-size:11px;color:var(--text-muted);margin-bottom:14px">Bar width is proportional to trip target. Color = raised; grey = remaining. Green outline = target exceeded.</p>
-  <table class="fund-table"><tbody id="fundRows"></tbody></table>
-  <p class="note">February exceeded its $115K goal (110%). March corporate ($29K goal) and April RBTV ($31K goal) are both well over target. Cohasset ($75K goal) and April Other ($85K goal) are tracking strong. July ($400K goal) is expected to be low at this stage — fundraising accelerates Apr–Jun.</p>
-</div>
-
-<!-- Revenue comparison -->
-<div class="section">
-  <div class="sec-title">Season revenue — cumulative cash flow by month</div>
-  <div class="legend">
-    <span><span class="leg-sq" style="background:#182f8c"></span>2025 actuals (Jan&ndash;Jul 2025)</span>
-    <span><span class="leg-sq" style="background:#259717"></span>2026 actuals (Jul 2025&ndash;Apr 2026)</span>
-    <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;border-top:2px dashed #ff7300;display:inline-block"></span>2027 Natalie forecast (monthly)</span>
-  </div>
-  <div class="chart-wrap" style="height:280px"><canvas id="chartRevenue"></canvas></div>
-  <p class="note">2025 season raised ~$763K (Aug 2024&ndash;Jul 2025, all trips combined). 2026 has collected ~$402K through April 6 &mdash; July fundraising still largely ahead. 2027 forecast projects ~$712K using Natalie&rsquo;s targets &times; historical monthly flow rates. All three lines share the same season axis (Jun = recruiting start).</p>
-</div>
-
-<!-- Sign-up season comparison -->
-<div class="section">
-  <div class="sec-title">Season sign-ups &mdash; cumulative by month: 2025 actuals vs. 2026 actuals vs. 2027 forecast</div>
-  <div class="legend">
-    <span><span class="leg-sq" style="background:#182f8c"></span>2025 actuals (200 total)</span>
-    <span><span class="leg-sq" style="background:#259717"></span>2026 actuals (101 through Mar)</span>
-    <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;border-top:2px dashed #ff7300;display:inline-block"></span>2027 Natalie forecast (225 total)</span>
-  </div>
-  <div class="chart-wrap" style="height:280px"><canvas id="chartSignups"></canvas></div>
-  <p class="note">2027 forecast (225) projects a 13% increase over 2025 (200). 2026 is currently at 101 through March &mdash; tracking well below both. The Oct&ndash;Nov window will be the key signal for whether 2027 targets are achievable. X-axis = season month (Jun = start of recruiting season).</p>
+  <div class="sec-title">Cumulative $ raised by trip — season pacing</div>
+  <div class="tabs" id="fundTabs"></div>
+  <div class="legend" id="fundLegend"></div>
+  <div class="chart-wrap" style="height:260px"><canvas id="chartFund"></canvas></div>
+  <div id="fundNote" class="note"></div>
 </div>
 
 </div>
 
-<footer>School the World · SSL Season Planning · Internal use only</footer>
+<footer>School the World · SSL Season Planning · Data through latest export · Internal use only</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const months = ['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const RAW = {"signups": {"2025": {"monthly": {"Feb": [0, 0, 2, 2, 22, 10, 8, 1, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 4, 13, 13, 7, 3, 5, 9, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 0, 1, 0, 1, 12, 11, 15, 18, 17, 3, 12, 3, 1]}, "undated": {"Apr RBTV": 16}}, "2026": {"monthly": {"Feb": [1, 1, 6, 0, 7, 10, 5, 1, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 0, 2, 2, 1, 0, 0, 0, 0, 0, 0], "Apr": [0, 3, 3, 0, 11, 8, 4, 1, 7, 5, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 0, 0, 1, 0, 1, 4, 5, 4, 7, 12, 4, 0, 0]}, "undated": {"Apr RBTV": 31, "Jul": 1}}}, "fundraising": {"2023": {"Feb": [0, 0, 0, 0, 8200.0, 13950.49, 40929.51, 38864.86, 22699.84, 375.0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 1500.0, 4222.5, 11659.06, 9063.22, 8573.45, 1875.31, 0, 0, 0, 0], "Apr": [0, 0, 0, 0, 500.0, 75.0, 3833.05, 6799.06, 21582.8, 41730.21, 22369.99, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 1404.5, 5872.1, 4833.29, 3653.32, 0, 0, 0], "Jul": [0, 0, 0, 0, 0, 0, 0, 1500.0, 8699.26, 2287.87, 16771.5, 24805.24, 52018.13, 87912.35]}, "2024": {"Feb": [0, 0, 500.0, 4198.4, 13433.12, 28687.85, 63293.38, 44759.63, 26668.19, 50.0, 0, 310.16, 0, 0], "Mar": [0, 0, 0, 750.0, 1000.0, 18736.42, 26023.39, 3350.5, 12230.8, 4723.47, 350.0, 0, 0, 0], "Apr": [0, 0, 0, 4500.0, 9952.17, 20783.32, 24856.75, 34544.22, 40503.29, 39935.87, 29096.27, 2750.73, 75.0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 6560.43, 7901.64, 2135.82, 0, 0, 0], "Jul": [0, 0, 0, 0, 1250.0, 0, 1537.19, 7598.31, 9435.54, 11886.27, 13745.23, 84189.12, 63973.53, 55897.08]}, "2025": {"Feb": [0, 0, 1500.0, 1270.0, 20493.72, 44556.21, 74083.21, 16761.2, 17910.64, 0, 0, 0, 400.0, 0], "Mar": [0, 0, 0, 0, 0, 3050.68, 6807.71, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 2421.06, 11419.41, 20972.73, 34898.6, 21910.49, 38091.21, 22189.71, 44740.26, 1044.23, 3735.0, 500.0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 4410.85, 1894.03, 958.78, 5208.67, 5657.14, 0, 150.0, 0], "Jul": [0, 0, 0, 0, 1580.18, 7522.61, 11350.25, 10252.83, 26705.03, 31963.34, 32584.99, 83259.42, 68334.98, 80341.56]}, "2026": {"Feb": [0, 750.0, 5601.0, 8125.0, 4300.0, 16567.0, 31973.0, 53802.0, 5982.0, 258.0, 40.0, 0, 0, 0], "Mar": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 600.0, 3900.0, 8793.0, 11985.0, 13980.0, 14443.0, 12085.0, 79874.0, 19826.0, 400.0, 100.0, 0], "Apr RBTV": [0, 0, 0, 0, 220.0, 2698.0, 28303.0, 2950.0, 16098.0, 75.0, 0, 0, 0, 0], "Jul": [0, 0, 0, 500.0, 0, 1200.0, 750.0, 6410.0, 4310.0, 13191.0, 16105.0, 30418.0, 69640.0, 19219.0]}}, "funnel": {"2024": {"visits": [483, 582, 645, 1412, 2138, 928, 1095, 1488, 1651, 1364, 1184, 1250, 687], "impressions": [9, 33, 33, 72, 54, 36, 61, 60, 45, 0, 0, 0, 0], "submissions": [1, 9, 7, 26, 16, 11, 22, 17, 23, 16, 20, 25, 0]}, "2025": {"visits": [687, 1018, 680, 1049, 1009, 1051, 793, 1167, 777, 812, 761, 794, 897], "impressions": [0, null, null, null, null, 103, 243, 154, 141, 118, 106, 60, 60], "submissions": [6, 13, 14, 16, 24, 10, 9, 25, 13, 7, 9, 9, 3]}, "2026": {"visits": [637, 735, 514, 572, 2076, 1101, 958, 1048, 665, 805, 372, 520, 331], "impressions": [35, 70, 63, 237, 183, 68, 68, 116, 123, 166, 701, 147, 37], "submissions": [4, 14, 4, 18, 15, 12, 13, 19, 14, 23, 14, 6, 6]}}};
 
-const d = {
-  '2025': { feb:[0,0,2,2,22,10,8,1,0,0], apr:[0,0,0,4,13,13,7,3,5,9], jul:[0,0,3,1,2,12,11,15,18,17] },
-  '2026': { feb:[1,1,6,0,7,10,5,1,0,0],  apr:[0,3,3,0,11,8,4,1,7,5],  jul:[0,0,0,1,0,1,4,6,4,7] },
-  'nat':  { feb:[1,1,6,0,7,10,5,2,3,2],  apr:[0,3,3,0,11,8,4,3,3,2],  jul:[0,0,0,1,0,1,4,8,15,15] }
-};
+const CATS = ['All','Feb','Mar','Apr','Apr RBTV','Jul'];
+const FUND_CATS = ['All','Feb','Mar','Apr','Apr RBTV','Jul'];
+const SEASON_MONTHS_14 = ['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul'];
+const SEASON_MONTHS_13 = ['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
 
 function cum(arr){ let s=0; return arr.map(v=>(s+=(v||0),s)); }
-function addArr(a,b){ return a.map((v,i)=>(v||0)+(b[i]||0)); }
+function sumArrays(arrs){ const n = arrs[0].length; const out = new Array(n).fill(0);
+  arrs.forEach(a=>a.forEach((v,i)=>out[i]+=(v||0))); return out; }
 
-const allData = {
-  '2025': addArr(addArr(d['2025'].feb, d['2025'].apr), d['2025'].jul),
-  '2026': addArr(addArr(d['2026'].feb, d['2026'].apr), d['2026'].jul),
-  'nat':  addArr(addArr(d['nat'].feb,  d['nat'].apr),  d['nat'].jul)
-};
+// ---------- KPI cards ----------
+const kpiWrap = document.getElementById('kpiCards');
+const catColors = {Feb:'#182f8c', Mar:'#8e44ad', Apr:'#259717', 'Apr RBTV':'#f7ca09', Jul:'#ff7300'};
+['Feb','Mar','Apr','Apr RBTV','Jul'].forEach(cat=>{
+  const d25 = RAW.signups['2025'];
+  const d26 = RAW.signups['2026'];
+  const tot25 = d25.monthly[cat].reduce((a,b)=>a+b,0) + (d25.undated[cat]||0);
+  const tot26 = d26.monthly[cat].reduce((a,b)=>a+b,0) + (d26.undated[cat]||0);
+  const pct = tot25 ? Math.round((tot26-tot25)/tot25*100) : null;
+  let flag = '';
+  if(pct !== null){
+    if(pct >= 0) flag = `<span class="flag flag-ok">+${pct}%</span>`;
+    else if(pct >= -25) flag = `<span class="flag flag-warn">${pct}%</span>`;
+    else flag = `<span class="flag flag-alert">${pct}%</span>`;
+  }
+  const undatedNote = d26.undated[cat] ? ` (${d26.undated[cat]} undated)` : '';
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.style.borderTopColor = catColors[cat];
+  div.innerHTML = `<div class="card-label">${cat}</div><div class="card-val">${tot26}</div><div class="card-sub">vs ${tot25} in 2025 ${flag}${undatedNote}</div>`;
+  kpiWrap.appendChild(div);
+});
 
-const tabConfig = {
-  all: { data25:cum(allData['2025']), data26:cum(allData['2026']), dataN:cum(allData['nat']),
-    note:'All trips combined. 2026 is tracking behind both 2025 actuals and Natalie\'s forecast, with the gap widening from October onward.' },
-  feb: { data25:cum(d['2025'].feb), data26:cum(d['2026'].feb), dataN:cum(d['nat'].feb),
-    note:'February: 2026 (31) tracking behind 2025 (45 full season). Peak recruitment in 2025 was Aug–Oct; 2026 had a strong Oct but softer close.' },
-  apr: { data25:cum(d['2025'].apr), data26:cum(d['2026'].apr), dataN:cum(d['nat'].apr),
-    note:'April: 2026 total (42 across Cohasset/Other/RBTV) vs 2025 (54). Note 2025 did not include Cohasset or RBTV — not directly comparable.' },
-  jul: { data25:cum(d['2025'].jul), data26:cum(d['2026'].jul), dataN:cum(d['nat'].jul),
-    note:'July: 2026 (37) is matched to 2025 at the same point (36 through Mar). The 2025 full total of 98 came from a strong Jan–Mar close — 2026 has replicated that pace.' }
-};
-
-let paceChart;
-function buildPaceChart(key) {
-  const cfg = tabConfig[key];
-  document.getElementById('paceNote').textContent = cfg.note;
+// ---------- Sign-up pacing chart ----------
+let signupChart;
+function buildSignupChart(cat){
+  const d25 = RAW.signups['2025'].monthly;
+  const d26 = RAW.signups['2026'].monthly;
+  const s25 = cat==='All' ? sumArrays(Object.values(d25)) : d25[cat];
+  const s26 = cat==='All' ? sumArrays(Object.values(d26)) : d26[cat];
+  const cum25 = cum(s25), cum26 = cum(s26);
   const datasets = [
-    { label:'2025', data:cfg.data25, borderColor:'#182f8c', backgroundColor:'rgba(24,47,140,.06)', fill:true, tension:.35, pointRadius:4, borderWidth:2 },
-    { label:'2026', data:cfg.data26, borderColor:'#259717', backgroundColor:'rgba(37,151,23,.06)', fill:true, tension:.35, pointRadius:4, borderWidth:2 },
-    { label:'Natalie', data:cfg.dataN, borderColor:'#aaa', borderDash:[5,4], backgroundColor:'rgba(0,0,0,0)', tension:.35, pointRadius:2, borderWidth:1.5 }
+    {label:'2025', data:cum25, borderColor:'#182f8c', backgroundColor:'rgba(24,47,140,.06)', fill:true, tension:.35, pointRadius:4, borderWidth:2},
+    {label:'2026', data:cum26, borderColor:'#259717', backgroundColor:'rgba(37,151,23,.06)', fill:true, tension:.35, pointRadius:4, borderWidth:2}
   ];
-  if(paceChart){ paceChart.data.datasets=datasets; paceChart.update(); return; }
-  paceChart = new Chart(document.getElementById('chartPace'),{
-    type:'line', data:{ labels:months, datasets },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
-      scales:{ x:{ ticks:{ autoSkip:false, font:{family:"'Open Sans',sans-serif",size:11} } },
-               y:{ beginAtZero:true, ticks:{ font:{family:"'Open Sans',sans-serif",size:11} } } } }
+  const undated26 = RAW.signups['2026'].undated[cat] || (cat==='All' ? Object.values(RAW.signups['2026'].undated).reduce((a,b)=>a+b,0) : 0);
+  const undNote = undated26 ? ` Note: ${undated26} additional 2026 sign-up(s) in this view have no application date on file and aren't reflected in the monthly pacing line, but are included in the KPI totals above.` : '';
+  document.getElementById('signupNote').textContent =
+    `2026 total to date: ${cum26[cum26.length-1] + undated26} vs 2025 full season: ${cum25[cum25.length-1] + (RAW.signups['2025'].undated[cat]||(cat==='All'?Object.values(RAW.signups['2025'].undated).reduce((a,b)=>a+b,0):0))}.` + undNote;
+  if(signupChart){ signupChart.data.datasets = datasets; signupChart.update(); return; }
+  signupChart = new Chart(document.getElementById('chartSignups'), {
+    type:'line', data:{labels:SEASON_MONTHS_14, datasets},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+      scales:{x:{ticks:{autoSkip:false, font:{size:11}}}, y:{beginAtZero:true, ticks:{font:{size:11}}}}}
   });
 }
-buildPaceChart('all');
+const signupTabWrap = document.getElementById('signupTabs');
+CATS.forEach((cat,i)=>{
+  const b = document.createElement('button');
+  b.className = 'tab' + (i===0?' active':'');
+  b.textContent = cat;
+  b.onclick = ()=>{ document.querySelectorAll('#signupTabs .tab').forEach(t=>t.classList.remove('active')); b.classList.add('active'); buildSignupChart(cat); };
+  signupTabWrap.appendChild(b);
+});
+buildSignupChart('All');
 
-window.switchTab = function(el, key){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  buildPaceChart(key);
-};
-
-const allMonths=['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
-const chartDefaults = { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } };
-const tickFont = { font:{family:"'Open Sans',sans-serif",size:11} };
-
-new Chart(document.getElementById('chartVisits'),{
+// ---------- Funnel: visits ----------
+const chartDefaults = {responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}};
+const tickFont = {font:{size:11}};
+new Chart(document.getElementById('chartVisits'), {
   type:'line',
-  data:{ labels:allMonths, datasets:[
-    { data:[483,582,645,1412,2138,928,1095,1488,1651,1364], borderColor:'#182f8c', tension:.3, pointRadius:4, borderWidth:2, fill:false },
-    { data:[687,1018,680,1049,1009,1051,793,1167,777,812],  borderColor:'#259717', tension:.3, pointRadius:4, borderWidth:2, fill:false },
-    { data:[637,735,514,572,2076,1101,913,1048,665,805],    borderColor:'#ff7300', tension:.3, pointRadius:4, borderWidth:2, fill:false }
+  data:{labels:SEASON_MONTHS_13, datasets:[
+    {data:RAW.funnel['2024'].visits, borderColor:'#182f8c', tension:.3, pointRadius:4, borderWidth:2, fill:false},
+    {data:RAW.funnel['2025'].visits, borderColor:'#259717', tension:.3, pointRadius:4, borderWidth:2, fill:false},
+    {data:RAW.funnel['2026'].visits, borderColor:'#ff7300', tension:.3, pointRadius:4, borderWidth:2, fill:false}
   ]},
-  options:{ ...chartDefaults, scales:{ x:{ ticks:{ ...tickFont, autoSkip:false } }, y:{ ticks:tickFont, beginAtZero:false } } }
+  options:{...chartDefaults, scales:{x:{ticks:{...tickFont, autoSkip:false}}, y:{ticks:tickFont}}}
 });
 
-new Chart(document.getElementById('chartSubs'),{
-  type:'line',
-  data:{ labels:allMonths, datasets:[
-    { data:[1,9,7,26,16,11,22,17,23,16], borderColor:'#182f8c', tension:.3, pointRadius:4, borderWidth:2, fill:false },
-    { data:[6,13,14,16,24,10,9,25,13,7], borderColor:'#259717', tension:.3, pointRadius:4, borderWidth:2, fill:false },
-    { data:[4,14,4,18,15,12,13,19,14,23],borderColor:'#ff7300', tension:.3, pointRadius:4, borderWidth:2, fill:false }
-  ]},
-  options:{ ...chartDefaults, scales:{ x:{ ticks:{ ...tickFont, autoSkip:false } }, y:{ ticks:tickFont, beginAtZero:true } } }
-});
-
-new Chart(document.getElementById('chartFunnel'),{
+// Funnel impressions vs submissions (2026)
+new Chart(document.getElementById('chartFunnel'), {
   type:'bar',
-  data:{ labels:allMonths, datasets:[
-    { data:[35,70,63,237,183,68,68,116,123,166], backgroundColor:'rgba(24,47,140,.18)', borderColor:'rgba(24,47,140,.35)', borderWidth:1, borderRadius:3, yAxisID:'y' },
-    { data:[4,14,4,18,15,12,13,19,14,23], type:'line', borderColor:'#ff7300', backgroundColor:'rgba(255,115,0,.07)', fill:true, tension:.3, pointRadius:4, borderWidth:2, yAxisID:'y2' }
+  data:{labels:SEASON_MONTHS_13, datasets:[
+    {data:RAW.funnel['2026'].impressions, backgroundColor:'rgba(24,47,140,.18)', borderColor:'rgba(24,47,140,.35)', borderWidth:1, borderRadius:3, yAxisID:'y'},
+    {data:RAW.funnel['2026'].submissions, type:'line', borderColor:'#ff7300', backgroundColor:'rgba(255,115,0,.07)', fill:true, tension:.3, pointRadius:4, borderWidth:2, yAxisID:'y2'}
   ]},
-  options:{ ...chartDefaults, scales:{
-    x:{ ticks:{ ...tickFont, autoSkip:false } },
-    y:{ type:'linear', position:'left', title:{ display:true, text:'Impressions', font:{size:11,family:"'Open Sans',sans-serif"} }, beginAtZero:true, ticks:tickFont },
-    y2:{ type:'linear', position:'right', title:{ display:true, text:'Submissions', font:{size:11,family:"'Open Sans',sans-serif"} }, beginAtZero:true, grid:{ drawOnChartArea:false }, ticks:tickFont }
+  options:{...chartDefaults, scales:{
+    x:{ticks:{...tickFont, autoSkip:false}},
+    y:{type:'linear', position:'left', title:{display:true,text:'Impressions',font:{size:11}}, beginAtZero:true, ticks:tickFont},
+    y2:{type:'linear', position:'right', title:{display:true,text:'Submissions',font:{size:11}}, beginAtZero:true, grid:{drawOnChartArea:false}, ticks:tickFont}
   }}
 });
+const v26 = RAW.funnel['2026'].visits.reduce((a,b)=>a+b,0);
+const s26 = RAW.funnel['2026'].submissions.reduce((a,b)=>a+b,0);
+const i26 = RAW.funnel['2026'].impressions.reduce((a,b)=>a+(b||0),0);
+document.getElementById('funnelNote').textContent =
+  `2026 season to date: ${v26.toLocaleString()} page visits, ${i26.toLocaleString()} form impressions, ${s26} submissions (${(s26/i26*100).toFixed(1)}% of impressions converted).`;
 
-// Fundraising proportional bars
-const trips = [
-  { label:'February',       raised:127058, target:115000, color:'#182f8c' },
-  { label:'March (corp)',   raised: 50345, target: 29000, color:'#8e44ad' },
-  { label:'Apr (RBTV)',     raised: 30364, target: 31000, color:'#f7ca09' },
-  { label:'Apr (Cohasset)', raised: 76944, target: 75000, color:'#259717' },
-  { label:'Apr (other)',    raised: 83661, target: 85000, color:'#259717' },
-  { label:'July (HON+GUA)', raised: 28136, target:400000, color:'#ff7300' },
-];
-const maxTarget = Math.max(...trips.map(t=>t.target));
-const tbody = document.getElementById('fundRows');
-trips.forEach(t => {
-  const over = t.raised > t.target;
-  const barW = (t.target / maxTarget * 100).toFixed(1);
-  const fillW = (Math.min(t.raised, t.target) / t.target * 100).toFixed(1);
-  const pctLabel = Math.round(t.raised / t.target * 100) + '%';
-  const raisedFmt = '$' + Math.round(t.raised/1000) + 'K';
-  const targetFmt = '$' + Math.round(t.target/1000) + 'K';
-  const pctColor = over ? '#059669' : '#1a1a2e';
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td class="fund-label">${t.label}</td>
-    <td class="fund-bar-cell">
-      <div style="width:${barW}%;position:relative;height:18px;background:#e5e7eb;border-radius:4px;overflow:hidden">
-        <div style="position:absolute;top:0;left:0;height:100%;width:${fillW}%;background:${t.color};opacity:.88;border-radius:4px"></div>
-        ${over?`<div style="position:absolute;top:0;left:0;height:100%;width:100%;border:2px solid ${t.color};border-radius:4px;opacity:.7"></div>`:''}
-      </div>
-    </td>
-    <td class="fund-pct" style="color:${pctColor}">${pctLabel}</td>
-    <td class="fund-meta">${raisedFmt} of ${targetFmt}</td>`;
-  tbody.appendChild(tr);
-});
-
-// Revenue comparison — shared 14-month season axis: Jun, Jul, Aug, Sep, Oct, Nov, Dec, Jan, Feb, Mar, Apr, May, Jun, Jul
-const seaLabels = ['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul'];
-function cumArr(arr){ let s=0; return arr.map(v=>(s+=v,s)); }
-
-// 2025 season: full season Aug 2024 – Jul 2025 (from Trip Donation Flow Analysis)
-// Jun/Jul 2024 = no activity; Aug onward has data
-const rev25raw = [0, 0, 1571, 5944, 33493, 76102, 131551, 50922, 83666, 59362, 82982, 84304, 72620, 80842];
-const cum25rev = cumArr(rev25raw);
-
-// 2026 season: Jul 2025–Apr 2026 actuals (from GiveButter transactions); May–Jul = null
-const rev26raw = [null, 750, 6201, 13025, 13414, 33076, 78734, 89625, 42787, 105626, 19145, null, null, null];
-const cum26rev = (function(){ let s=0; return rev26raw.map(v=>v===null?null:(s+=v,s)); })();
-
-// 2027 monthly forecast: Jun–Jul axis, activity starts Aug (pos 2)
-const rev27monthly = [0, 0, 5614, 14423, 44369, 65075, 112291, 97403, 95877, 70298, 61934, 70847, 74202, 0];
-const cum27rev = cumArr(rev27monthly);
-
-new Chart(document.getElementById('chartRevenue'),{
-  type:'line',
-  data:{ labels:seaLabels, datasets:[
-    { label:'2025 actuals', data:cum25rev, borderColor:'#182f8c', backgroundColor:'rgba(24,47,140,.05)', fill:false, tension:.35, pointRadius:4, borderWidth:2 },
-    { label:'2026 actuals', data:cum26rev, borderColor:'#259717', backgroundColor:'rgba(37,151,23,.05)', fill:false, tension:.35, pointRadius:4, borderWidth:2, spanGaps:false },
-    { label:'2027 forecast', data:cum27rev, borderColor:'#ff7300', borderDash:[6,4], backgroundColor:'rgba(0,0,0,0)', tension:.35, pointRadius:3, borderWidth:2 }
-  ]},
-  options:{ ...chartDefaults,
-    plugins:{ ...chartDefaults.plugins, tooltip:{ callbacks:{ label: ctx => ctx.parsed.y===null?'':ctx.dataset.label+': $'+Math.round(ctx.parsed.y/1000)+'K' } } },
-    scales:{
-      x:{ ticks:{ ...tickFont, autoSkip:false } },
-      y:{ beginAtZero:true, ticks:{ ...tickFont, callback: v => '$'+Math.round(v/1000)+'K' } }
-    }
+// ---------- Fundraising pacing ----------
+const fundYearColors = {2023:'#aaaaaa', 2024:'#8e44ad', 2025:'#182f8c', 2026:'#259717'};
+let fundChart;
+function buildFundChart(cat){
+  const years = [2023,2024,2025,2026];
+  const datasets = years.map(y=>{
+    const yd = RAW.fundraising[y];
+    const arr = cat==='All' ? sumArrays(Object.values(yd)) : yd[cat];
+    return {label:String(y), data:cum(arr), borderColor:fundYearColors[y], backgroundColor:'rgba(0,0,0,0)',
+      tension:.35, pointRadius:3, borderWidth: y>=2025?2.5:1.5, borderDash: y<2025?[5,3]:[]};
+  });
+  if(fundChart){ fundChart.data.datasets = datasets; fundChart.update(); }
+  else {
+    fundChart = new Chart(document.getElementById('chartFund'), {
+      type:'line', data:{labels:SEASON_MONTHS_14, datasets},
+      options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': $'+Math.round(ctx.parsed.y).toLocaleString()}}},
+        scales:{x:{ticks:{autoSkip:false, font:{size:11}}}, y:{beginAtZero:true, ticks:{font:{size:11}, callback:v=>'$'+(v/1000)+'K'}}}}
+    });
   }
+  const tot26 = cum(cat==='All'?sumArrays(Object.values(RAW.fundraising[2026])):RAW.fundraising[2026][cat]).slice(-1)[0];
+  const tot25 = cum(cat==='All'?sumArrays(Object.values(RAW.fundraising[2025])):RAW.fundraising[2025][cat]).slice(-1)[0];
+  document.getElementById('fundNote').textContent =
+    `2026 raised to date: $${Math.round(tot26).toLocaleString()} vs 2025 full season: $${Math.round(tot25).toLocaleString()}. Dashed lines = 2023/2024 shown for multi-year context.`;
+}
+const fundTabWrap = document.getElementById('fundTabs');
+FUND_CATS.forEach((cat,i)=>{
+  const b = document.createElement('button');
+  b.className = 'tab' + (i===0?' active':'');
+  b.textContent = cat;
+  b.onclick = ()=>{ document.querySelectorAll('#fundTabs .tab').forEach(t=>t.classList.remove('active')); b.classList.add('active'); buildFundChart(cat); };
+  fundTabWrap.appendChild(b);
 });
-
-// Sign-up season comparison — all on shared Jun–Jun axis (14 months)
-const suLabels = ['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul'];
-
-// 2025: 14 months Jun24–Jul25
-const su25 = [0,0,5,7,38,37,26,19,23,26,3,12,3,1];
-const cumSu25 = cumArr(su25);
-
-// 2026: 10 months Jun25–Mar26, then nulls
-const su26 = [1,4,9,1,18,21,15,9,11,12,null,null,null,null];
-const cumSu26 = (function(){ let s=0; return su26.map(v=>v===null?null:(s+=v,s)); })();
-
-// 2027 Natalie forecast: 13 months Jun26–Jun27 (no Jul data), pad 1 null at end
-const su27 = [1,2,10,17,39,69,18,11,20,18,5,12,3,null];
-const cumSu27 = cumArr(su27.map(v=>v===null?0:v));
-// keep trailing null for display
-const cumSu27display = su27.map((v,i)=>v===null?null:cumSu27[i]);
-
-new Chart(document.getElementById('chartSignups'),{
-  type:'line',
-  data:{ labels:suLabels, datasets:[
-    { label:'2025 actuals', data:cumSu25, borderColor:'#182f8c', backgroundColor:'rgba(24,47,140,.05)', fill:false, tension:.35, pointRadius:4, borderWidth:2 },
-    { label:'2026 actuals', data:cumSu26, borderColor:'#259717', backgroundColor:'rgba(37,151,23,.05)', fill:false, tension:.35, pointRadius:4, borderWidth:2, spanGaps:false },
-    { label:'2027 forecast', data:cumSu27display, borderColor:'#ff7300', borderDash:[6,4], backgroundColor:'rgba(0,0,0,0)', tension:.35, pointRadius:3, borderWidth:2, spanGaps:false }
-  ]},
-  options:{ ...chartDefaults,
-    scales:{
-      x:{ ticks:{ ...tickFont, autoSkip:false } },
-      y:{ beginAtZero:true, ticks:tickFont }
-    }
-  }
+const fundLegend = document.getElementById('fundLegend');
+[2023,2024,2025,2026].forEach(y=>{
+  const s = document.createElement('span');
+  s.innerHTML = `<span class="leg-sq" style="background:${fundYearColors[y]}"></span>${y}`;
+  fundLegend.appendChild(s);
 });
+buildFundChart('All');
 </script>
 </body>
 </html>
