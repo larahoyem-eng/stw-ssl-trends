@@ -65,6 +65,7 @@ footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
 <div class="main-tabs">
   <button class="main-tab active" id="navSeason">Season operations</button>
   <button class="main-tab" id="navSurvey">Student survey insights</button>
+  <button class="main-tab" id="navParent">Parent survey insights</button>
 </div>
 
 <div class="container tab-page active" id="page-season">
@@ -249,6 +250,58 @@ footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
   <div class="sec-title">New this year — Community, Beach Day, How did you hear (limited trip coverage so far)</div>
   <table class="data-table" id="newQuestionsTable"></table>
   <p class="note">These questions were added partway through — not enough trips yet for a year-over-year trend, shown as a current snapshot only.</p>
+</div>
+
+</div>
+
+<div class="container tab-page" id="page-parent">
+
+<div class="section">
+  <div class="sec-title">Post-trip parent survey — overview</div>
+  <div class="cards" id="parentKpiCards"></div>
+  <p class="note">90 usable responses, 2024 and partial 2025 only (Feb 2025 PAN, Apr 2025 GUA) — no Jul/Mar 2025 and no 2026 trips at all. Don't read anything here as a signal about the 2026 season specifically. Much lower volume than the student survey (330), so treated as directional, not by-year trend.</p>
+</div>
+
+<div class="section">
+  <div class="sec-title">Who found out about the opportunity, and how</div>
+  <div class="chart-wrap" style="height:200px"><canvas id="chartWhoFound"></canvas></div>
+  <div class="chart-wrap" style="height:220px;margin-top:16px"><canvas id="chartChannel"></canvas></div>
+  <p class="note">58% of the time it was the student themselves who found out about the program, not a parent — a data point relevant to the "was signup more parent-driven this year" question, though this survey has no 2026 data to test it directly.</p>
+</div>
+
+<div class="section">
+  <div class="sec-title">Why parents wanted their student to participate (% of respondents, top 3 selections)</div>
+  <div class="chart-wrap" style="height:220px"><canvas id="chartWhy"></canvas></div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Student experience &amp; impact — as reported by parents</div>
+  <div class="cards" id="parentImpactCards"></div>
+  <div class="chart-wrap" style="height:200px;margin-top:16px"><canvas id="chartPreparedness"></canvas></div>
+  <p class="note">Parents rate their child's preparedness a bit higher (avg 4.62/5, 91% rating 4-5) than students rate their own "fully prepared" status in the student survey (~62% "fully prepared" in 2024) — different scales so not a precise apples-to-apples comparison, but directionally parents may perceive their kids as more ready than the kids feel themselves.</p>
+</div>
+
+<div class="section">
+  <div class="sec-title">Would recommend / interested in Parent Council</div>
+  <div class="cards" id="parentRecommendCards"></div>
+  <p class="note">"Would recommend" has zero variation (100% yes) — nothing to chart. Parent Council interest is the one engagement question with real room to move.</p>
+</div>
+
+<div class="section">
+  <div class="sec-title">Preparation recommendations — what parents said (n=41)</div>
+  <div class="chart-wrap" style="height:260px"><canvas id="chartParentPrepThemes"></canvas></div>
+  <p style="font-size:12px;color:var(--text-muted);margin-top:10px">Representative quotes</p>
+  <div class="quote-card">"I think having students who have been on the trip at the meetings to answer questions would be super helpful!"</div>
+  <div class="quote-card">"A lot of the fundraising efforts fell on me to reach out - did not realize how much work that would be."</div>
+</div>
+
+<div class="section">
+  <div class="sec-title">Anything else / open feedback — what parents said (n=47)</div>
+  <div class="chart-wrap" style="height:280px"><canvas id="chartAnythingThemes"></canvas></div>
+  <p style="font-size:12px;color:var(--text-muted);margin-top:10px">Representative quotes</p>
+  <div class="quote-card">"If possible let the students return back on Saturday not Sunday. My daughter got home after 1am very tired so she couldn't go to school on Monday."</div>
+  <div class="quote-card">"Better fundraising support and ideas that are realistic for a busy high school kid."</div>
+  <p class="note">Food/dietary and health/illness mentions are included above but shown in context: STW runs a nurse on every trip, collects medical information in advance, accommodates dietary needs, and coaches students to bring their own backup snacks — this reflects the realities of rural/under-resourced communities, not a service gap. One response describing a student feeling unwelcomed by community staff during a shadow visit was excluded entirely, per STW's judgment that it's a one-off best handled directly with program staff rather than surfaced here.</p>
 </div>
 
 </div>
@@ -583,24 +636,34 @@ SPLIT_CATS.forEach(cat=>{
 // =====================================================================
 const navSeason = document.getElementById('navSeason');
 const navSurvey = document.getElementById('navSurvey');
+const navParent = document.getElementById('navParent');
 const pageSeason = document.getElementById('page-season');
 const pageSurvey = document.getElementById('page-survey');
+const pageParent = document.getElementById('page-parent');
 const pageTitle = document.getElementById('pageTitle');
 const pageSub = document.getElementById('pageSub');
 let surveyBuilt = false;
-navSeason.onclick = () => {
-  navSeason.classList.add('active'); navSurvey.classList.remove('active');
-  pageSeason.classList.add('active'); pageSurvey.classList.remove('active');
-  pageTitle.textContent = 'SSL Season Dashboard';
-  pageSub.textContent = 'School the World · Sign-ups, funnel & fundraising · Actuals only';
+let parentBuilt = false;
+
+const NAV_CONFIG = {
+  season: {nav:navSeason, page:pageSeason, title:'SSL Season Dashboard', sub:'School the World · Sign-ups, funnel & fundraising · Actuals only'},
+  survey: {nav:navSurvey, page:pageSurvey, title:'Student Survey Insights', sub:'School the World · Post-trip survey, 2024–2026 · 330 responses'},
+  parent: {nav:navParent, page:pageParent, title:'Parent Survey Insights', sub:'School the World · Post-trip parent survey, 2024–2025 · 90 responses'},
 };
-navSurvey.onclick = () => {
-  navSurvey.classList.add('active'); navSeason.classList.remove('active');
-  pageSurvey.classList.add('active'); pageSeason.classList.remove('active');
-  pageTitle.textContent = 'Student Survey Insights';
-  pageSub.textContent = 'School the World · Post-trip survey, 2024–2026 · 330 responses';
-  if(!surveyBuilt){ buildSurveyTab(); surveyBuilt = true; }
-};
+function activateTab(key){
+  Object.entries(NAV_CONFIG).forEach(([k,cfg])=>{
+    const active = k===key;
+    cfg.nav.classList.toggle('active', active);
+    cfg.page.classList.toggle('active', active);
+  });
+  pageTitle.textContent = NAV_CONFIG[key].title;
+  pageSub.textContent = NAV_CONFIG[key].sub;
+  if(key==='survey' && !surveyBuilt){ buildSurveyTab(); surveyBuilt = true; }
+  if(key==='parent' && !parentBuilt){ buildParentTab(); parentBuilt = true; }
+}
+navSeason.onclick = () => activateTab('season');
+navSurvey.onclick = () => activateTab('survey');
+navParent.onclick = () => activateTab('parent');
 
 // =====================================================================
 // SURVEY DATA
@@ -758,6 +821,101 @@ function buildSurveyTab(){
   nqHtml += `<tr><td>Beach Day avg rating (Jul 2025 HON only)</td><td class="num">${SURVEY.beachday_avg} / 5 (n=${SURVEY.beachday_n})</td></tr>`;
   nqHtml += `<tr><td>"How did you hear" responses collected</td><td class="num">n=${SURVEY.howhear_n} (2026 trips only)</td></tr>`;
   nq.innerHTML = nqHtml;
+}
+
+// =====================================================================
+// PARENT SURVEY DATA & TAB
+// =====================================================================
+const PARENT = {"whoFound": {"Your student": 57.8, "You (parents)": 34.4, "Someone told us about it": 7.8}, "channel": {"School Announcement": 38.9, "Friend": 30.0, "RBTV / Ron Burton Training Village": 10.0, "School-related (announcement/email/flier)": 8.9, "Prior/sibling participant": 5.6, "Other": 6.7}, "why": {"To experience a new culture": 93.3, "To build a school or playground": 51.1, "To form connections with children": 31.1, "To complete community service hours": 28.9, "To make new friends": 25.6}, "overallRating": {"5": 86.7, "4": 13.3, "3": 0.0, "2": 0.0, "1": 0.0}, "globalUnderstand": {"Yes": 76.7, "Somewhat": 23.3, "No": 0.0}, "futureService": {"Yes": 85.6, "Not sure": 13.3, "No": 1.1}, "preparedness": {"5": 73.3, "4": 17.8, "3": 6.7, "2": 2.2, "1": 0.0}, "recommend": {"Yes": 100.0, "No": 0.0}, "council": {"Yes": 37.8, "No": 62.2}, "kpi": {"n": 90, "recommend_pct": 100.0, "council_pct": 37.8, "global_yes_pct": 76.7, "prep_avg": 4.62}, "prepThemes": {"n": 41, "rows": [["Praise/no suggestion", 23], ["Packing/clothing specifics", 4], ["Daily life/culture info", 2], ["Hear from past participants", 2], ["Fundraising (parent burden/timing)", 2], ["Meet other students beforehand", 2], ["Other (trip length)", 2], ["Logistics/paperwork specifics", 2], ["Language/culture info", 1], ["Health/safety info", 1]]}, "anythingThemes": {"n": 47, "rows": [["Praise/positive (no actionable suggestion)", 31], ["Travel/logistics scheduling", 3], ["Food/dietary (context: rural/remote)", 2], ["Fundraising (parent burden/cost)", 2], ["Communication (photos/bathroom guidance gap)", 2], ["Cost/value transparency", 1], ["Health/illness (context: nurse on every trip)", 1], ["Logistics/paperwork specifics", 1], ["Marketing/documentation suggestion", 1], ["Meet other students beforehand", 1], ["Other", 2]]}};
+
+function buildParentTab(){
+  const kpiWrap = document.getElementById('parentKpiCards');
+  [
+    {label:'Total responses', val: PARENT.kpi.n, sub:'2024 + partial 2025 only'},
+    {label:'Would recommend', val: PARENT.kpi.recommend_pct+'%', sub:'zero variation'},
+    {label:'Noticed global understanding', val: PARENT.kpi.global_yes_pct+'%', sub:'"Yes" (rest = "Somewhat")'},
+    {label:'Avg preparedness rating', val: PARENT.kpi.prep_avg+'/5', sub:'parent-rated'},
+  ].forEach(k=>{
+    const div = document.createElement('div');
+    div.className='card';
+    div.innerHTML = `<div class="card-label">${k.label}</div><div class="card-val">${k.val}</div><div class="card-sub">${k.sub}</div>`;
+    kpiWrap.appendChild(div);
+  });
+
+  // Who found out
+  const whoLabels = Object.keys(PARENT.whoFound);
+  new Chart(document.getElementById('chartWhoFound'), {
+    type:'bar',
+    data:{labels: whoLabels, datasets:[{data: whoLabels.map(l=>PARENT.whoFound[l]), backgroundColor:'#182f8c', borderRadius:4}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.x+'%'}}},
+      scales:{x:{max:100, ticks:{callback:v=>v+'%'}}}}
+  });
+
+  // How channel
+  const chLabels = Object.keys(PARENT.channel);
+  new Chart(document.getElementById('chartChannel'), {
+    type:'bar',
+    data:{labels: chLabels, datasets:[{data: chLabels.map(l=>PARENT.channel[l]), backgroundColor:'#2a78d6', borderRadius:4, barThickness:18}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.x+'%'}}},
+      scales:{x:{max:100, ticks:{callback:v=>v+'%'}}, y:{ticks:{font:{size:11}}}}}
+  });
+
+  // Why participate
+  const whyLabels = Object.keys(PARENT.why);
+  new Chart(document.getElementById('chartWhy'), {
+    type:'bar',
+    data:{labels: whyLabels, datasets:[{data: whyLabels.map(l=>PARENT.why[l]), backgroundColor:'#1baf7a', borderRadius:4, barThickness:18}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.x+'% of respondents'}}},
+      scales:{x:{max:100, ticks:{callback:v=>v+'%'}}, y:{ticks:{font:{size:11}}}}}
+  });
+
+  // Impact cards
+  const impactWrap = document.getElementById('parentImpactCards');
+  [
+    {label:'Overall experience 5/5', val: PARENT.overallRating['5']+'%', sub:'rest rated 4/5'},
+    {label:'Noticed global understanding', val: PARENT.globalUnderstand.Yes+'%', sub:PARENT.globalUnderstand.Somewhat+'% said "somewhat"'},
+    {label:'Sparked future service interest', val: PARENT.futureService.Yes+'%', sub:PARENT.futureService['Not sure']+'% not sure'},
+  ].forEach(k=>{
+    const div = document.createElement('div');
+    div.className='card';
+    div.innerHTML = `<div class="card-label">${k.label}</div><div class="card-val">${k.val}</div><div class="card-sub">${k.sub}</div>`;
+    impactWrap.appendChild(div);
+  });
+
+  // Preparedness distribution
+  const prepLabels = ['5','4','3','2','1'];
+  new Chart(document.getElementById('chartPreparedness'), {
+    type:'bar',
+    data:{labels: prepLabels.map(l=>l+'/5'), datasets:[{data: prepLabels.map(l=>PARENT.preparedness[l]), backgroundColor:'#eda100', borderRadius:4}]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.y+'%'}}},
+      scales:{y:{max:100, ticks:{callback:v=>v+'%'}}}}
+  });
+
+  // Recommend/council cards
+  const recWrap = document.getElementById('parentRecommendCards');
+  [
+    {label:'Would recommend', val: PARENT.recommend.Yes+'%', sub:'n=90'},
+    {label:'Interested in Parent Council', val: PARENT.council.Yes+'%', sub:'n=90'},
+  ].forEach(k=>{
+    const div = document.createElement('div');
+    div.className='card';
+    div.innerHTML = `<div class="card-label">${k.label}</div><div class="card-val">${k.val}</div><div class="card-sub">${k.sub}</div>`;
+    recWrap.appendChild(div);
+  });
+
+  // Prep themes
+  new Chart(document.getElementById('chartParentPrepThemes'), {
+    type:'bar', data:{labels: PARENT.prepThemes.rows.map(r=>r[0]), datasets:[{data:PARENT.prepThemes.rows.map(r=>r[1]), backgroundColor:'#2a78d6', borderRadius:4, barThickness:16}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.x+' of '+PARENT.prepThemes.n+' responses'}}},
+      scales:{x:{ticks:{font:{size:11}}}, y:{ticks:{font:{size:11}}}}}
+  });
+
+  // Anything-else themes
+  new Chart(document.getElementById('chartAnythingThemes'), {
+    type:'bar', data:{labels: PARENT.anythingThemes.rows.map(r=>r[0]), datasets:[{data:PARENT.anythingThemes.rows.map(r=>r[1]), backgroundColor:'#eb6834', borderRadius:4, barThickness:16}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.x+' of '+PARENT.anythingThemes.n+' responses'}}},
+      scales:{x:{ticks:{font:{size:11}}}, y:{ticks:{font:{size:11}}}}}
+  });
 }
 </script>
 </body>
