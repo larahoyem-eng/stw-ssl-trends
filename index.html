@@ -39,6 +39,17 @@ h1,h2,h3,.sec-title{font-family:'Montserrat',sans-serif}
 .leg-sq{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
 .chart-wrap{position:relative;width:100%}
 .note{font-size:12px;color:var(--text-muted);margin-top:10px;padding:8px 12px;background:var(--bg);border-radius:6px;border-left:3px solid var(--border)}
+.main-tabs{background:var(--navy);padding:0 32px;display:flex;gap:4px;border-top:1px solid rgba(255,255,255,.12)}
+.main-tab{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);background:transparent;border:none;padding:12px 18px;cursor:pointer;border-bottom:3px solid transparent}
+.main-tab:hover{color:#fff}
+.main-tab.active{color:#fff;border-bottom-color:var(--yellow)}
+.tab-page{display:none}
+.tab-page.active{display:block}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--border)}
+.data-table td{padding:7px 10px;border-bottom:1px solid var(--border-light)}
+.data-table td.num{text-align:right;font-family:'Montserrat',sans-serif}
+.quote-card{background:var(--bg);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text);font-style:italic;margin-bottom:6px}
 footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
 </style>
 </head>
@@ -46,13 +57,17 @@ footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
 
 <div class="header">
   <div>
-    <div class="header-title">SSL Season Dashboard</div>
-    <div class="header-sub">School the World · Sign-ups, funnel &amp; fundraising · Actuals only</div>
+    <div class="header-title" id="pageTitle">SSL Season Dashboard</div>
+    <div class="header-sub" id="pageSub">School the World · Sign-ups, funnel &amp; fundraising · Actuals only</div>
   </div>
   <div class="header-badge">Internal planning</div>
 </div>
+<div class="main-tabs">
+  <button class="main-tab active" id="navSeason">Season operations</button>
+  <button class="main-tab" id="navSurvey">Student survey insights</button>
+</div>
 
-<div class="container">
+<div class="container tab-page active" id="page-season">
 
 <!-- KPI cards -->
 <div class="section">
@@ -126,6 +141,114 @@ footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
   <div class="legend" id="flowLegend"></div>
   <div class="chart-wrap" style="height:280px"><canvas id="chartFlowShape"></canvas></div>
   <p class="note">Each line shows what % of that trip's own season total has historically arrived by a given month, averaged across the 2023–2025 seasons. Apply this curve to a $ target per trip (e.g. projected sign-ups × historical avg $/participant) to forecast expected monthly $ by trip, or compare actual pacing against it as the season plays out.</p>
+</div>
+
+</div>
+
+<div class="container tab-page" id="page-survey">
+
+<!-- Overview -->
+<div class="section">
+  <div class="sec-title">Post-trip student survey — overview</div>
+  <div class="cards" id="surveyKpiCards"></div>
+  <p class="note">330 responses across 9 trips, 2024–2026 (127 in 2024, 106 in 2025, 97 in 2026). Charts below compare by year, not by individual trip, unless noted. A few trips/seasons aren't represented yet (compilation in progress), and RBTV trips aren't included.</p>
+</div>
+
+<!-- Preparation -->
+<div class="section">
+  <div class="sec-title">Preparation — did pre-trip meetings fully prepare you?</div>
+  <div class="chart-wrap" style="height:220px"><canvas id="chartPrep"></canvas></div>
+  <p class="note" id="prepNote"></p>
+</div>
+<div class="section">
+  <div class="sec-title">Preparation recommendations — what students said (n=145)</div>
+  <div class="chart-wrap" style="height:280px"><canvas id="chartPrepThemes"></canvas></div>
+  <p style="font-size:12px;color:var(--text-muted);margin-top:10px">Representative quotes — packing/clothing and gear</p>
+  <div class="quote-card">"I wish I'd known more about what we do when we're not in the comarca and more specifics about how much of each item to pack."</div>
+  <div class="quote-card">"Maybe more preparation for clothes/dress code for when we are outside hotel (not in community)."</div>
+  <p style="font-size:12px;color:var(--text-muted);margin:12px 0 6px">Representative quote — hotel/facility conditions</p>
+  <div class="quote-card">"Give them a heads up about hotel conditions (don't take the bottom bunk)."</div>
+  <p class="note">Trips run to remote, under-resourced communities — accommodations will always be something students aren't used to, and that's not really fixable trip-to-trip. Shown for completeness, not flagged as an action item.</p>
+</div>
+
+<!-- Trip experience -->
+<div class="section">
+  <div class="sec-title">Trip experience — average rating (1–5) by year</div>
+  <div class="chart-wrap" style="height:320px"><canvas id="chartExperienceHeatmap"></canvas></div>
+  <p class="note">Welcome Ceremony, Project Work, Shadow Visits, and Dedication Ceremony consistently rate 4.3–4.8 — little room to move. Hotel Accommodations, Food, Lunch/Breakfast, and Evening Discussions show real spread and movement year to year.</p>
+</div>
+
+<!-- Fundraising -->
+<div class="section">
+  <div class="sec-title">Fundraising — did STW provide the support/resources needed?</div>
+  <div class="chart-wrap" style="height:220px"><canvas id="chartFundSupport"></canvas></div>
+  <p class="note" id="fundSupportNote"></p>
+</div>
+<div class="section">
+  <div class="sec-title">Fundraising recommendations — what students said (n=150)</div>
+  <div class="chart-wrap" style="height:280px"><canvas id="chartFundThemes"></canvas></div>
+  <p style="font-size:12px;color:var(--text-muted);margin-top:10px">Representative quotes</p>
+  <div class="quote-card">"I think providing more reminders to do it early rather than late."</div>
+  <div class="quote-card">"Maybe give people the option to talk with past or current student members to strategize."</div>
+</div>
+
+<!-- Post-trip impact -->
+<div class="section">
+  <div class="sec-title">Post-trip impact — most questions show little variation</div>
+  <table class="data-table" id="ceilingTable"></table>
+  <p class="note">These 8 questions run 92–99% "Yes" with little year-to-year movement — strong outcomes, but not much to chart. The two questions below have real variation worth tracking.</p>
+</div>
+<div class="section">
+  <div class="sec-title">Career/academic aspirations changed — by year</div>
+  <div class="chart-wrap" style="height:220px"><canvas id="chartCareer"></canvas></div>
+  <p class="note">The most evenly split question in the whole survey — roughly half say yes each year, no clear trend.</p>
+</div>
+<div class="section">
+  <div class="sec-title">Confidence boost — by year</div>
+  <div class="chart-wrap" style="height:220px"><canvas id="chartConfidence"></canvas></div>
+  <p class="note">Rising each year (78% → 86% → 88%), unlike most other impact questions which are flat near-ceiling.</p>
+</div>
+<div class="section">
+  <div class="sec-title">Trip impact comment — what students said (n=320)</div>
+  <div class="chart-wrap" style="height:240px"><canvas id="chartImpactThemes"></canvas></div>
+  <p style="font-size:12px;color:var(--text-muted);margin-top:10px">Representative quotes</p>
+  <div class="quote-card">"It really helped me to reflect on how much privilege I have and how much bigger the world is than our small town."</div>
+  <div class="quote-card">"Made a deep connection with the kids and it helped me empathize with the different situation of the community."</div>
+</div>
+<div class="section">
+  <div class="sec-title">What put students out of their comfort zone (n=287, respondents often cite more than one)</div>
+  <div class="chart-wrap" style="height:280px"><canvas id="chartComfortThemes"></canvas></div>
+  <p style="font-size:12px;color:var(--text-muted);margin-top:10px">Representative quotes</p>
+  <div class="quote-card">"Talking to kids and workers in Spanish and working with cement."</div>
+  <div class="quote-card">"I had never had situations where I needed to communicate in another language and the trip pushed me to do so."</div>
+</div>
+
+<!-- Repeat/recommend -->
+<div class="section">
+  <div class="sec-title">Would recommend to a peer / would participate again — by year</div>
+  <div class="legend">
+    <span><span class="leg-sq" style="background:#182f8c"></span>Would recommend</span>
+    <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;border-top:2px dashed #1baf7a;display:inline-block"></span>Would participate again</span>
+  </div>
+  <div class="chart-wrap" style="height:240px"><canvas id="chartRepeat"></canvas></div>
+  <p class="note" id="repeatNote"></p>
+</div>
+
+<!-- Gender / Country -->
+<div class="section">
+  <div class="sec-title">By gender</div>
+  <div class="chart-wrap" style="height:240px"><canvas id="chartGender"></canvas></div>
+</div>
+<div class="section">
+  <div class="sec-title">By country</div>
+  <div class="chart-wrap" style="height:240px"><canvas id="chartCountry"></canvas></div>
+</div>
+
+<!-- Appended questions -->
+<div class="section">
+  <div class="sec-title">New this year — Community, Beach Day, How did you hear (limited trip coverage so far)</div>
+  <table class="data-table" id="newQuestionsTable"></table>
+  <p class="note">These questions were added partway through — not enough trips yet for a year-over-year trend, shown as a current snapshot only.</p>
 </div>
 
 </div>
@@ -454,6 +577,188 @@ SPLIT_CATS.forEach(cat=>{
   s.innerHTML = `<span class="leg-sq" style="background:${splitCatColors[cat]}"></span>${cat}`;
   flowLegend.appendChild(s);
 });
+
+// =====================================================================
+// TAB SWITCHING
+// =====================================================================
+const navSeason = document.getElementById('navSeason');
+const navSurvey = document.getElementById('navSurvey');
+const pageSeason = document.getElementById('page-season');
+const pageSurvey = document.getElementById('page-survey');
+const pageTitle = document.getElementById('pageTitle');
+const pageSub = document.getElementById('pageSub');
+let surveyBuilt = false;
+navSeason.onclick = () => {
+  navSeason.classList.add('active'); navSurvey.classList.remove('active');
+  pageSeason.classList.add('active'); pageSurvey.classList.remove('active');
+  pageTitle.textContent = 'SSL Season Dashboard';
+  pageSub.textContent = 'School the World · Sign-ups, funnel & fundraising · Actuals only';
+};
+navSurvey.onclick = () => {
+  navSurvey.classList.add('active'); navSeason.classList.remove('active');
+  pageSurvey.classList.add('active'); pageSeason.classList.remove('active');
+  pageTitle.textContent = 'Student Survey Insights';
+  pageSub.textContent = 'School the World · Post-trip survey, 2024–2026 · 330 responses';
+  if(!surveyBuilt){ buildSurveyTab(); surveyBuilt = true; }
+};
+
+// =====================================================================
+// SURVEY DATA
+// =====================================================================
+const SURVEY = {"prep": {"2024": {"Fully prepared": 62.4, "Somewhat prepared": 34.4, "No": 3.2}, "2025": {"Fully prepared": 61.8, "Somewhat prepared": 38.2, "No": 0.0}, "2026": {"Fully prepared": 52.6, "Somewhat prepared": 47.4, "No": 0.0}}, "fund": {"2024": {"Fully": 61.8, "Somewhat": 36.6, "No": 1.6}, "2025": {"Fully": 48.0, "Somewhat": 50.0, "No": 2.0}, "2026": {"Fully": 51.0, "Somewhat": 44.8, "No": 4.2}}, "heatmap": {"Welcome Ceremony": {"2024": 4.74, "2025": 4.66, "2026": 4.59}, "Hotel Accommodations": {"2024": 3.46, "2025": 3.73, "2026": 3.45}, "Food at Hotel": {"2024": 3.26, "2025": 3.68, "2026": 3.83}, "Lunch and Breakfast Options": {"2024": 3.62, "2025": 3.18, "2026": 3.4}, "Project Work": {"2024": 4.65, "2025": 4.53, "2026": 4.32}, "Evening Discussions": {"2024": 3.73, "2025": 3.89, "2026": 3.6}, "Teaching in the Classrooms": {"2024": 4.28, "2025": 4.33, "2026": 4.22}, "Shadow Visits": {"2024": 4.73, "2025": 4.68, "2026": 4.77}, "Dedication Ceremony": {"2024": 4.67, "2025": 4.5, "2026": 4.29}, "Activity/First Day": {"2024": 4.45, "2025": 4.38, "2026": 4.79}}, "career": {"2024": 56.9, "2025": 52.1, "2026": 56.4}, "confidence": {"2024": 78.4, "2025": 85.9, "2026": 87.6}, "ceiling": [{"label": "Understand global issues", "pct": 99.4, "n": 324}, {"label": "Comfort zone (pushed)", "pct": 95.3, "n": 322}, {"label": "Feel responsibility", "pct": 97.5, "n": 323}, {"label": "Inspired to continue service", "pct": 99.1, "n": 322}, {"label": "Eager to spread the word", "pct": 96.6, "n": 321}, {"label": "Appreciation for US opportunities", "pct": 99.7, "n": 313}, {"label": "Empathize (merged)", "pct": 98.1, "n": 320}, {"label": "Independence (merged)", "pct": 92.8, "n": 320}], "recommend": {"2024": 100.0, "2025": 99.0, "2026": 100.0}, "partagain": {"2024": {"Yes": 93.1, "No": 4.6, "Maybe": 2.3}, "2025": {"Yes": 97.9, "No": 1.0, "Maybe": 1.0}, "2026": {"Yes": 93.4, "No": 4.4, "Maybe": 2.2}}, "firsttimer": {"2024": 82.3, "2025": 78.6, "2026": 74.2}, "gender": {"Comfort zone": {"Female": 98.1, "Male": 89.9}, "Career aspirations changed": {"Female": 55.1, "Male": 55.8}, "Confidence boost": {"Female": 82.5, "Male": 86.1}, "Would recommend": {"Female": 99.5, "Male": 100.0}}, "country": {"Comfort zone": {"Guatemala": 97.3, "Honduras": 90.6, "Panama": 95.0}, "Career aspirations changed": {"Guatemala": 60.7, "Honduras": 46.2, "Panama": 52.6}, "Confidence boost": {"Guatemala": 87.8, "Honduras": 83.0, "Panama": 78.5}, "Would recommend": {"Guatemala": 99.3, "Honduras": 100.0, "Panama": 100.0}, "Fundraising Fully": {"Guatemala": 48.6, "Honduras": 42.6, "Panama": 66.7}}, "kpi": {"total_n": 330, "n2024": 127, "n2025": 106, "n2026": 97, "recommend_overall": 99.6, "participate_again_overall": 94.9, "firsttimer_overall": 97.2}, "community": {"Panimache": 32, "Tuluch\u00e9 II": 31, "Kuerima": 21, "Guatemala": 20, "Los Reyes": 18, "Chaparral": 17, "Xesic IV": 16, "San Rafael": 14, "Flor de Anis": 7}, "beachday_avg": 3.59, "beachday_n": 54, "howhear_n": 97, "prepThemes": {"n": 145, "rows": [["Packing/clothing and gear", 53], ["Daily life/itinerary detail", 30], ["Other", 22], ["No suggestion/felt prepared", 13], ["Fundraising mentioned", 11], ["Hotel/facility conditions", 6], ["Health/safety info", 6], ["Hear from past participants", 4]]}, "fundThemes": {"n": 150, "rows": [["More ideas/examples", 50], ["Start earlier", 35], ["Reach out more broadly", 19], ["Group fundraising events", 16], ["No suggestion/satisfied", 12], ["Platform/tools", 7], ["More reminders/communication", 7], ["Other", 4]]}, "impactThemes": {"n": 320, "rows": [["Gratitude/perspective/privilege", 285], ["Personal connection w/ community", 12], ["Motivation to help/act", 9], ["Specific skill/subject insight", 5], ["Returning participant nuance", 5], ["Minimal/non-substantive", 4]]}, "comfortThemes": {"n": 287, "exclusive": false, "rows": [["Language/speaking Spanish", 97], ["Meeting new people", 64], ["Manual labor/physical work", 32], ["Living conditions", 31], ["Away from parents", 22], ["Shadow/home visit", 20], ["Specific activity (zipline/volcano)", 5], ["None/vague", 4]]}};
+
+const SYEARS = ['2024','2025','2026'];
+const SEQ_COLORS = ['#c3c2b7','#8ca8d6','#182f8c'];
+
+function buildSurveyTab(){
+  // KPI cards
+  const kpiWrap = document.getElementById('surveyKpiCards');
+  const kpis = [
+    {label:'Total responses', val: SURVEY.kpi.total_n, sub:`${SURVEY.kpi.n2024} / ${SURVEY.kpi.n2025} / ${SURVEY.kpi.n2026} by year`},
+    {label:'Would recommend', val: SURVEY.kpi.recommend_overall+'%', sub:'all years'},
+    {label:'Would participate again', val: SURVEY.kpi.participate_again_overall+'%', sub:'all years'},
+    {label:'First/second-timers', val: SURVEY.kpi.firsttimer_overall+'%', sub:'of all respondents'},
+  ];
+  kpis.forEach(k=>{
+    const div = document.createElement('div');
+    div.className='card';
+    div.innerHTML = `<div class="card-label">${k.label}</div><div class="card-val">${k.val}</div><div class="card-sub">${k.sub}</div>`;
+    kpiWrap.appendChild(div);
+  });
+
+  // Preparation
+  new Chart(document.getElementById('chartPrep'), {
+    type:'bar',
+    data:{labels:SYEARS, datasets:['Fully prepared','Somewhat prepared','No'].map((v,i)=>({
+      label:v, data: SYEARS.map(y=>SURVEY.prep[y][v]), backgroundColor:['#008300','#eda100','#e34948'][i], stack:'p'
+    }))},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.x+'%'}}},
+      scales:{x:{stacked:true, max:100, ticks:{callback:v=>v+'%'}}, y:{stacked:true}}}
+  });
+  document.getElementById('prepNote').textContent = `"Fully prepared" has drifted down: 62% (2024) → 62% (2025) → 53% (2026), consistent across all three 2026 trips individually — worth a look at the pre-trip meeting content/format, though it's not tied to signup timing (see Fundraising recs for that discussion).`;
+
+  // Prep themes
+  new Chart(document.getElementById('chartPrepThemes'), {
+    type:'bar', data:{labels: SURVEY.prepThemes.rows.map(r=>r[0]), datasets:[{data:SURVEY.prepThemes.rows.map(r=>r[1]), backgroundColor:'#2a78d6', borderRadius:4, barThickness:16}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.x+' of '+SURVEY.prepThemes.n+' responses'}}},
+      scales:{x:{ticks:{font:{size:11}}}, y:{ticks:{font:{size:11}}}}}
+  });
+
+  // Trip experience heatmap (rendered as table-like grid using Chart.js matrix via colored bars — implemented as simple heatmap using bars per aspect grouped by year)
+  const aspects = Object.keys(SURVEY.heatmap);
+  new Chart(document.getElementById('chartExperienceHeatmap'), {
+    type:'bar',
+    data:{labels: aspects, datasets: SYEARS.map((y,i)=>({
+      label:y, data: aspects.map(a=>SURVEY.heatmap[a][y]), backgroundColor: SEQ_COLORS[i]
+    }))},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.x}}},
+      scales:{x:{min:1, max:5, ticks:{stepSize:1}}, y:{ticks:{font:{size:11}}}}}
+  });
+
+  // Fundraising support
+  new Chart(document.getElementById('chartFundSupport'), {
+    type:'bar',
+    data:{labels:SYEARS, datasets:['Fully','Somewhat','No'].map((v,i)=>({
+      label:v, data: SYEARS.map(y=>SURVEY.fund[y][v]), backgroundColor:['#008300','#eda100','#e34948'][i], stack:'f'
+    }))},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.x+'%'}}},
+      scales:{x:{stacked:true, max:100, ticks:{callback:v=>v+'%'}}, y:{stacked:true}}}
+  });
+  document.getElementById('fundSupportNote').textContent = `Roughly flat 2025→2026 (48% → 51% "Fully") — the bigger drop was already 2024→2025, not something new this year.`;
+
+  // Fundraising themes
+  new Chart(document.getElementById('chartFundThemes'), {
+    type:'bar', data:{labels: SURVEY.fundThemes.rows.map(r=>r[0]), datasets:[{data:SURVEY.fundThemes.rows.map(r=>r[1]), backgroundColor:'#2a78d6', borderRadius:4, barThickness:16}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.x+' of '+SURVEY.fundThemes.n+' responses'}}},
+      scales:{x:{ticks:{font:{size:11}}}, y:{ticks:{font:{size:11}}}}}
+  });
+
+  // Ceiling-effect table
+  const ceilingTable = document.getElementById('ceilingTable');
+  let html = '<tr><th>Question</th><th style="text-align:right">% Yes</th><th style="text-align:right">n</th></tr>';
+  SURVEY.ceiling.forEach(row=>{
+    html += `<tr><td>${row.label}</td><td class="num">${row.pct}%</td><td class="num">${row.n}</td></tr>`;
+  });
+  ceilingTable.innerHTML = html;
+
+  // Career aspirations
+  new Chart(document.getElementById('chartCareer'), {
+    type:'bar', data:{labels:SYEARS, datasets:[{label:'Yes', data: SYEARS.map(y=>SURVEY.career[y]), backgroundColor:'#2a78d6', borderRadius:4}]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.y+'% yes'}}},
+      scales:{y:{min:0,max:100, ticks:{callback:v=>v+'%'}}}}
+  });
+
+  // Confidence
+  new Chart(document.getElementById('chartConfidence'), {
+    type:'bar', data:{labels:SYEARS, datasets:[{label:'Yes', data: SYEARS.map(y=>SURVEY.confidence[y]), backgroundColor:'#1baf7a', borderRadius:4}]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.y+'% yes'}}},
+      scales:{y:{min:0,max:100, ticks:{callback:v=>v+'%'}}}}
+  });
+
+  // Impact themes
+  new Chart(document.getElementById('chartImpactThemes'), {
+    type:'bar', data:{labels: SURVEY.impactThemes.rows.map(r=>r[0]), datasets:[{data:SURVEY.impactThemes.rows.map(r=>r[1]), backgroundColor:'#eb6834', borderRadius:4, barThickness:16}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.x+' of '+SURVEY.impactThemes.n+' responses'}}},
+      scales:{x:{ticks:{font:{size:11}}}, y:{ticks:{font:{size:11}}}}}
+  });
+
+  // Comfort zone themes (non-exclusive %)
+  new Chart(document.getElementById('chartComfortThemes'), {
+    type:'bar', data:{labels: SURVEY.comfortThemes.rows.map(r=>r[0]), datasets:[{data:SURVEY.comfortThemes.rows.map(r=>Math.round(r[1]/SURVEY.comfortThemes.n*1000)/10), backgroundColor:'#eda100', borderRadius:4, barThickness:16}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.x+'% of respondents mention this'}}},
+      scales:{x:{max:40, ticks:{callback:v=>v+'%'}}, y:{ticks:{font:{size:11}}}}}
+  });
+
+  // Repeat/recommend
+  new Chart(document.getElementById('chartRepeat'), {
+    type:'line',
+    data:{labels:SYEARS, datasets:[
+      {label:'Would recommend', data: SYEARS.map(y=>SURVEY.recommend[y]), borderColor:'#182f8c', backgroundColor:'rgba(0,0,0,0)', tension:.3, pointRadius:4, borderWidth:2},
+      {label:'Would participate again', data: SYEARS.map(y=>SURVEY.partagain[y]['Yes']), borderColor:'#1baf7a', backgroundColor:'rgba(0,0,0,0)', tension:.3, pointRadius:4, borderWidth:2, borderDash:[5,3]},
+    ]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.y+'%'}}},
+      scales:{y:{min:80,max:100, ticks:{callback:v=>v+'%'}}}}
+  });
+  document.getElementById('repeatNote').textContent = `Both metrics stay 93%+ every year. For context: ${SURVEY.kpi.firsttimer_overall}% of respondents are on their first or second trip, so "participate again" is mostly a forward intent, not proven repeat behavior yet.`;
+
+  // Gender
+  const genderMetrics = Object.keys(SURVEY.gender);
+  new Chart(document.getElementById('chartGender'), {
+    type:'bar',
+    data:{labels: genderMetrics, datasets:[
+      {label:'Female', data: genderMetrics.map(m=>SURVEY.gender[m]['Female']), backgroundColor:'#e87ba4'},
+      {label:'Male', data: genderMetrics.map(m=>SURVEY.gender[m]['Male']), backgroundColor:'#2a78d6'},
+    ]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.y+'%'}}},
+      scales:{x:{ticks:{font:{size:10}}}, y:{min:0,max:100, ticks:{callback:v=>v+'%'}}}}
+  });
+
+  // Country
+  const countryMetrics = Object.keys(SURVEY.country);
+  new Chart(document.getElementById('chartCountry'), {
+    type:'bar',
+    data:{labels: countryMetrics, datasets:[
+      {label:'Guatemala', data: countryMetrics.map(m=>SURVEY.country[m]['Guatemala']), backgroundColor:'#2a78d6'},
+      {label:'Honduras', data: countryMetrics.map(m=>SURVEY.country[m]['Honduras']), backgroundColor:'#eda100'},
+      {label:'Panama', data: countryMetrics.map(m=>SURVEY.country[m]['Panama']), backgroundColor:'#1baf7a'},
+    ]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.y+'%'}}},
+      scales:{x:{ticks:{font:{size:9}}}, y:{min:0,max:100, ticks:{callback:v=>v+'%'}}}}
+  });
+
+  // New questions table
+  const nq = document.getElementById('newQuestionsTable');
+  let nqHtml = '<tr><th>Item</th><th style="text-align:right">Value</th></tr>';
+  Object.entries(SURVEY.community).forEach(([name,count])=>{
+    nqHtml += `<tr><td>Community — ${name}</td><td class="num">${count}</td></tr>`;
+  });
+  nqHtml += `<tr><td>Beach Day avg rating (Jul 2025 HON only)</td><td class="num">${SURVEY.beachday_avg} / 5 (n=${SURVEY.beachday_n})</td></tr>`;
+  nqHtml += `<tr><td>"How did you hear" responses collected</td><td class="num">n=${SURVEY.howhear_n} (2026 trips only)</td></tr>`;
+  nq.innerHTML = nqHtml;
+}
 </script>
 </body>
 </html>
