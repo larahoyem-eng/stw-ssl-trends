@@ -50,6 +50,28 @@ h1,h2,h3,.sec-title{font-family:'Montserrat',sans-serif}
 .data-table td{padding:7px 10px;border-bottom:1px solid var(--border-light)}
 .data-table td.num{text-align:right;font-family:'Montserrat',sans-serif}
 .quote-card{background:var(--bg);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text);font-style:italic;margin-bottom:6px}
+.kpi-all{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;background:var(--navy);color:#fff;border-radius:8px;padding:12px 18px;margin-bottom:12px}
+.kpi-all .big{font:600 30px/1.1 'Montserrat',sans-serif}
+.kpi-all .lbl{font-size:12px;color:rgba(255,255,255,.75)}
+.kpi-all .flag{vertical-align:middle}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:12px}
+.hcard{background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--navy);border-radius:10px;padding:14px 16px}
+.hcard.next{box-shadow:0 2px 10px rgba(24,47,140,.12);border-color:var(--navy)}
+.hcard .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.hcard .name{font:600 14px 'Montserrat',sans-serif}
+.hcard .val{font:600 34px/1.1 'Montserrat',sans-serif}
+.hcard .of{font-size:13px;color:var(--text-muted);margin-left:4px}
+.hcard .line{font-size:12px;color:var(--text-muted);margin-top:4px}
+.hcard.done{opacity:.6;padding:10px 14px}.hcard.done .val{font-size:22px}
+.badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.b-next{background:var(--yellow);color:#7a5a00}.b-open{background:#e8ecf8;color:var(--navy)}.b-done{background:#eef0f3;color:var(--text-muted)}
+.bar{position:relative;height:8px;background:var(--border-light);border-radius:4px;margin:8px 0 2px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text)}
+.minor-h{font-size:11px;color:var(--text-muted);margin:4px 0 6px}
+.minor{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;border:1px dashed #cfd3dc;border-radius:16px;padding:4px 12px;color:var(--text-muted);background:var(--bg)}
+.chip strong{color:var(--text);font-family:'Montserrat',sans-serif}
 footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
 </style>
 </head>
@@ -72,7 +94,7 @@ footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
 
 <!-- KPI cards -->
 <div class="section">
-  <div class="sec-title">2027 season sign-ups through Nov 2026, vs. the same point in 2026</div>
+  <div class="sec-title">2027 season sign-ups through Nov 2026: progress to target and vs. the same point in 2026</div>
   <div class="cards" id="kpiCards"></div>
 </div>
 
@@ -83,6 +105,7 @@ footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
   <div class="legend">
     <span><span class="leg-sq" style="background:#182f8c"></span>2026</span>
     <span><span class="leg-sq" style="background:#259717"></span>2027</span>
+    <span><span style="width:16px;border-top:2px dashed #182f8c;display:inline-block"></span>2026 excl. Cohasset (Apr and All)</span>
   </div>
   <div class="chart-wrap" style="height:260px"><canvas id="chartSignups"></canvas></div>
   <div id="signupNote" class="note"></div>
@@ -312,7 +335,7 @@ footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const RAW = {"signups": {"2025": {"monthly": {"Feb": [0, 0, 2, 2, 22, 10, 8, 1, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 4, 13, 13, 7, 3, 5, 9, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 0, 1, 0, 1, 12, 11, 15, 18, 17, 3, 12, 3, 1]}, "undated": {"Apr RBTV": 16}}, "2026": {"monthly": {"Feb": [1, 1, 6, 0, 7, 10, 5, 1, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 0, 2, 2, 1, 0, 0, 0, 0, 0, 0], "Apr": [0, 3, 3, 0, 11, 8, 4, 1, 7, 5, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 0, 0, 1, 0, 1, 4, 5, 4, 7, 12, 4, 1, 0]}, "undated": {"Apr RBTV": 31, "Jul": 1}}, "2027": {"monthly": {"Feb": [0, 2, 8, 2, 5, 11, 0, 0, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 2, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 1, 1, 3, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0], "PHL College": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "PHL HS": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "undated": {}}}, "fundraising": {"2023": {"Feb": [0, 0, 0, 0, 8200.0, 13950.49, 40929.51, 38864.86, 22699.84, 375.0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 1500.0, 4222.5, 11659.06, 9063.22, 8573.45, 1875.31, 0, 0, 0, 0], "Apr": [0, 0, 0, 0, 500.0, 75.0, 3833.05, 6799.06, 21582.8, 41730.21, 22369.99, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 1404.5, 5872.1, 4833.29, 3653.32, 0, 0, 0], "Jul": [0, 0, 0, 0, 0, 0, 0, 1500.0, 8699.26, 2287.87, 16771.5, 24805.24, 52018.13, 87912.35]}, "2024": {"Feb": [0, 0, 500.0, 4198.4, 13433.12, 28687.85, 63293.38, 44759.63, 26668.19, 50.0, 0, 310.16, 0, 0], "Mar": [0, 0, 0, 750.0, 1000.0, 18736.42, 26023.39, 3350.5, 12230.8, 4723.47, 350.0, 0, 0, 0], "Apr": [0, 0, 0, 4500.0, 9952.17, 20783.32, 24856.75, 34544.22, 40503.29, 39935.87, 29096.27, 2750.73, 75.0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 6560.43, 7901.64, 2135.82, 0, 0, 0], "Jul": [0, 0, 0, 0, 1250.0, 0, 1537.19, 7598.31, 9435.54, 11886.27, 13745.23, 84189.12, 63973.53, 55897.08]}, "2025": {"Feb": [0, 0, 1500.0, 1270.0, 20493.72, 44556.21, 74083.21, 16761.2, 17910.64, 0, 0, 0, 400.0, 0], "Mar": [0, 0, 0, 0, 0, 3050.68, 6807.71, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 2421.06, 11419.41, 20972.73, 34898.6, 21910.49, 38091.21, 22189.71, 44740.26, 1044.23, 3735.0, 500.0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 4410.85, 1894.03, 958.78, 5208.67, 5657.14, 0, 150.0, 0], "Jul": [0, 0, 0, 0, 1580.18, 7522.61, 11350.25, 10252.83, 26705.03, 31963.34, 32584.99, 83259.42, 68334.98, 80341.56]}, "2026": {"Feb": [0, 750.0, 5601.0, 8125.0, 4300.0, 16567.0, 31973.0, 53802.0, 5982.0, 258.0, 40.0, 0, 0, 0], "Mar": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 600.0, 3900.0, 8793.0, 11985.0, 13980.0, 14443.0, 12085.0, 79874.0, 19826.0, 400.0, 100.0, 0], "Apr RBTV": [0, 0, 0, 0, 220.0, 2698.0, 28303.0, 2950.0, 16098.0, 75.0, 0, 0, 0, 0], "Jul": [0, 0, 0, 500.0, 0, 1200.0, 750.0, 6410.0, 4310.0, 13191.0, 16105.0, 30418.0, 69640.0, 20602.0]}, "2027": {"Feb": [0, 2400.0, 2000.0, 5810.0, 5065.0, 12386.0, 0, 0, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 0, 2600.0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 1300.0, 4732.0, 3825.0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0.0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 0, 500.0, 1950.0, 1950.0, 4300.0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "fundraisingSplit": {"2023": {"Feb": [0, 0, 0, 0, 8200.0, 13950.49, 40929.51, 38864.86, 22699.84, 375.0, 0, 0, 0, 0], "Apr": [0, 0, 0, 0, 500.0, 75.0, 3833.05, 6799.06, 21582.8, 41730.21, 22369.99, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 1404.5, 5872.1, 4833.29, 3653.32, 0, 0, 0], "Jul1": [0, 0, 0, 0, 0, 0, 0, 1500.0, 8699.26, 1736.75, 5973.0, 14064.54, 34493.03, 54371.11], "Jul2": [0, 0, 0, 0, 0, 0, 0, 0, 0, 551.12, 10798.5, 10740.7, 17525.1, 33541.24]}, "2024": {"Feb": [0, 0, 500.0, 4198.4, 13433.12, 28687.85, 63293.38, 44759.63, 26668.19, 50.0, 0, 310.16, 0, 0], "Apr": [0, 0, 0, 4500.0, 9952.17, 20783.32, 24856.75, 34544.22, 40503.29, 39935.87, 29096.27, 2750.73, 75.0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 6560.43, 7901.64, 2135.82, 0, 0, 0], "Jul1": [0, 0, 0, 0, 1250.0, 0, 1537.19, 2754.04, 5140.73, 6729.47, 9032.75, 54095.31, 32075.96, 33218.07], "Jul2": [0, 0, 0, 0, 0, 0, 0, 4844.27, 4294.81, 5156.8, 4712.48, 30093.81, 31897.57, 22679.01]}, "2025": {"Feb": [0, 0, 1500.0, 1270.0, 20493.72, 44556.21, 74083.21, 16761.2, 17910.64, 0, 0, 0, 400.0, 0], "Apr": [0, 0, 0, 2421.06, 11419.41, 20972.73, 34898.6, 21910.49, 38091.21, 22189.71, 44740.26, 1044.23, 3735.0, 500.0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 4410.85, 1894.03, 958.78, 5208.67, 5657.14, 0, 150.0, 0], "Jul1": [0, 0, 0, 0, 750.0, 0, 750.0, 3800.0, 13576.48, 20051.08, 16663.19, 25025.32, 24433.96, 28508.28], "Jul2": [0, 0, 0, 0, 830.18, 7522.61, 10600.25, 6452.83, 13128.55, 11912.26, 15921.8, 58234.1, 43901.02, 51833.28]}, "2026": {"Feb": [0, 750.0, 5601.0, 8125.0, 4300.0, 16567.0, 31973.0, 53802.0, 5982.0, 258.0, 40.0, 0, 0, 0], "Apr": [0, 0, 600.0, 3900.0, 8793.0, 11985.0, 13980.0, 14443.0, 12085.0, 79874.0, 19826.0, 400.0, 100.0, 0], "Apr RBTV": [0, 0, 0, 0, 220.0, 2698.0, 28303.0, 2950.0, 16098.0, 75.0, 0, 0, 0, 0], "Jul1": [0, 0, 0, 0, 0, 1200.0, 0, 3000.0, 730.0, 5086.0, 9535.0, 14732.0, 43334.0, 4360.0], "Jul2": [0, 0, 0, 500.0, 0, 0, 750.0, 3410.0, 3580.0, 8105.0, 6570.0, 15686.0, 26306.0, 16242.0]}, "2027": {"Feb": [0, 2400.0, 2000.0, 5810.0, 5065.0, 12386.0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 1300.0, 4732.0, 3825.0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0.0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul1": [0, 0, 0, 0, 1300.0, 3200.0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul2": [0, 0, 500.0, 1950.0, 650.0, 1100.0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "flowShape": {"Feb": [0.0, 0.0, 0.4, 1.0, 8.5, 17.4, 36.5, 21.7, 14.3, 0.1, 0.0, 0.1, 0.1, 0.0], "Apr": [0.0, 0.0, 0.0, 1.1, 3.7, 6.8, 11.1, 11.5, 20.2, 24.5, 19.8, 0.6, 0.6, 0.1], "Apr RBTV": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.0, 6.4, 27.3, 35.6, 22.3, 0.0, 0.3, 0.0], "Jul1": [0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.5, 2.0, 7.0, 7.0, 7.9, 22.5, 22.9, 29.7], "Jul2": [0.0, 0.0, 0.0, 0.0, 0.1, 1.1, 1.6, 2.5, 3.4, 3.7, 8.8, 23.4, 24.9, 30.4]}, "funnel": {"2024": {"visits": [483, 582, 645, 1412, 2138, 928, 1095, 1488, 1651, 1364, 1184, 1250, 687], "impressions": [9, 33, 33, 72, 54, 36, 61, 60, 45, 0, 0, 0, 0], "submissions": [1, 9, 7, 26, 16, 11, 22, 17, 23, 16, 20, 25, 0]}, "2025": {"visits": [687, 1018, 680, 1049, 1009, 1051, 793, 1167, 777, 812, 761, 794, 897], "impressions": [0, null, null, null, null, 103, 243, 154, 141, 118, 106, 60, 60], "submissions": [6, 13, 14, 16, 24, 10, 9, 25, 13, 7, 9, 9, 3]}, "2026": {"visits": [637, 735, 514, 572, 2076, 1101, 958, 1048, 665, 805, 372, 520, 331], "impressions": [35, 70, 63, 237, 183, 68, 68, 116, 123, 166, 701, 147, 37], "submissions": [4, 14, 4, 18, 15, 12, 13, 19, 14, 23, 14, 6, 6]}, "2027": {"visits": [331, 517, 365, 480, 820, 495, null, null, null, null, null, null, null], "impressions": [37, 1411, 40, 37, 40, 28, null, null, null, null, null, null, null], "submissions": [6, 7, 8, 4, 12, 5, null, null, null, null, null, null, null]}}};
+const RAW = {"signups": {"2025": {"monthly": {"Feb": [0, 0, 2, 2, 22, 10, 8, 1, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 4, 13, 13, 7, 3, 5, 9, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 0, 1, 0, 1, 12, 11, 15, 18, 17, 3, 12, 3, 1]}, "undated": {"Apr RBTV": 16}}, "2026": {"monthly": {"Feb": [1, 1, 6, 0, 7, 10, 5, 1, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 0, 2, 2, 1, 0, 0, 0, 0, 0, 0], "Apr": [0, 3, 3, 0, 11, 8, 4, 1, 7, 5, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 0, 0, 1, 0, 1, 4, 5, 4, 7, 12, 4, 1, 0]}, "undated": {"Apr RBTV": 31, "Jul": 1}, "cohasset": {"Apr": [0, 3, 0, 0, 4, 6, 0, 1, 2, 4, 0, 0, 0, 0]}}, "2027": {"monthly": {"Feb": [0, 2, 10, 2, 5, 11, 0, 0, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 2, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 1, 1, 3, 7, 4, 0, 0, 0, 0, 0, 0, 0, 0], "PHL College": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "PHL HS": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "undated": {}}}, "fundraising": {"2023": {"Feb": [0, 0, 0, 0, 8200.0, 13950.49, 40929.51, 38864.86, 22699.84, 375.0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 1500.0, 4222.5, 11659.06, 9063.22, 8573.45, 1875.31, 0, 0, 0, 0], "Apr": [0, 0, 0, 0, 500.0, 75.0, 3833.05, 6799.06, 21582.8, 41730.21, 22369.99, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 1404.5, 5872.1, 4833.29, 3653.32, 0, 0, 0], "Jul": [0, 0, 0, 0, 0, 0, 0, 1500.0, 8699.26, 2287.87, 16771.5, 24805.24, 52018.13, 87912.35]}, "2024": {"Feb": [0, 0, 500.0, 4198.4, 13433.12, 28687.85, 63293.38, 44759.63, 26668.19, 50.0, 0, 310.16, 0, 0], "Mar": [0, 0, 0, 750.0, 1000.0, 18736.42, 26023.39, 3350.5, 12230.8, 4723.47, 350.0, 0, 0, 0], "Apr": [0, 0, 0, 4500.0, 9952.17, 20783.32, 24856.75, 34544.22, 40503.29, 39935.87, 29096.27, 2750.73, 75.0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 6560.43, 7901.64, 2135.82, 0, 0, 0], "Jul": [0, 0, 0, 0, 1250.0, 0, 1537.19, 7598.31, 9435.54, 11886.27, 13745.23, 84189.12, 63973.53, 55897.08]}, "2025": {"Feb": [0, 0, 1500.0, 1270.0, 20493.72, 44556.21, 74083.21, 16761.2, 17910.64, 0, 0, 0, 400.0, 0], "Mar": [0, 0, 0, 0, 0, 3050.68, 6807.71, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 2421.06, 11419.41, 20972.73, 34898.6, 21910.49, 38091.21, 22189.71, 44740.26, 1044.23, 3735.0, 500.0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 4410.85, 1894.03, 958.78, 5208.67, 5657.14, 0, 150.0, 0], "Jul": [0, 0, 0, 0, 1580.18, 7522.61, 11350.25, 10252.83, 26705.03, 31963.34, 32584.99, 83259.42, 68334.98, 80341.56]}, "2026": {"Feb": [0, 750.0, 5601.0, 8125.0, 4300.0, 16567.0, 31973.0, 53802.0, 5982.0, 258.0, 40.0, 0, 0, 0], "Mar": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 600.0, 3900.0, 8793.0, 11985.0, 13980.0, 14443.0, 12085.0, 79874.0, 19826.0, 400.0, 100.0, 0], "Apr RBTV": [0, 0, 0, 0, 220.0, 2698.0, 28303.0, 2950.0, 16098.0, 75.0, 0, 0, 0, 0], "Jul": [0, 0, 0, 500.0, 0, 1200.0, 750.0, 6410.0, 4310.0, 13191.0, 16105.0, 30418.0, 69640.0, 20602.0]}, "2027": {"Feb": [0, 2400.0, 2000.0, 5810.0, 5065.0, 12386.0, 0, 0, 0, 0, 0, 0, 0, 0], "Mar": [0, 0, 0, 0, 0, 2600.0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 1300.0, 4732.0, 3825.0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0.0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul": [0, 0, 500.0, 1950.0, 1950.0, 4300.0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "fundraisingSplit": {"2023": {"Feb": [0, 0, 0, 0, 8200.0, 13950.49, 40929.51, 38864.86, 22699.84, 375.0, 0, 0, 0, 0], "Apr": [0, 0, 0, 0, 500.0, 75.0, 3833.05, 6799.06, 21582.8, 41730.21, 22369.99, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 1404.5, 5872.1, 4833.29, 3653.32, 0, 0, 0], "Jul1": [0, 0, 0, 0, 0, 0, 0, 1500.0, 8699.26, 1736.75, 5973.0, 14064.54, 34493.03, 54371.11], "Jul2": [0, 0, 0, 0, 0, 0, 0, 0, 0, 551.12, 10798.5, 10740.7, 17525.1, 33541.24]}, "2024": {"Feb": [0, 0, 500.0, 4198.4, 13433.12, 28687.85, 63293.38, 44759.63, 26668.19, 50.0, 0, 310.16, 0, 0], "Apr": [0, 0, 0, 4500.0, 9952.17, 20783.32, 24856.75, 34544.22, 40503.29, 39935.87, 29096.27, 2750.73, 75.0, 0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 0, 0, 6560.43, 7901.64, 2135.82, 0, 0, 0], "Jul1": [0, 0, 0, 0, 1250.0, 0, 1537.19, 2754.04, 5140.73, 6729.47, 9032.75, 54095.31, 32075.96, 33218.07], "Jul2": [0, 0, 0, 0, 0, 0, 0, 4844.27, 4294.81, 5156.8, 4712.48, 30093.81, 31897.57, 22679.01]}, "2025": {"Feb": [0, 0, 1500.0, 1270.0, 20493.72, 44556.21, 74083.21, 16761.2, 17910.64, 0, 0, 0, 400.0, 0], "Apr": [0, 0, 0, 2421.06, 11419.41, 20972.73, 34898.6, 21910.49, 38091.21, 22189.71, 44740.26, 1044.23, 3735.0, 500.0], "Apr RBTV": [0, 0, 0, 0, 0, 0, 4410.85, 1894.03, 958.78, 5208.67, 5657.14, 0, 150.0, 0], "Jul1": [0, 0, 0, 0, 750.0, 0, 750.0, 3800.0, 13576.48, 20051.08, 16663.19, 25025.32, 24433.96, 28508.28], "Jul2": [0, 0, 0, 0, 830.18, 7522.61, 10600.25, 6452.83, 13128.55, 11912.26, 15921.8, 58234.1, 43901.02, 51833.28]}, "2026": {"Feb": [0, 750.0, 5601.0, 8125.0, 4300.0, 16567.0, 31973.0, 53802.0, 5982.0, 258.0, 40.0, 0, 0, 0], "Apr": [0, 0, 600.0, 3900.0, 8793.0, 11985.0, 13980.0, 14443.0, 12085.0, 79874.0, 19826.0, 400.0, 100.0, 0], "Apr RBTV": [0, 0, 0, 0, 220.0, 2698.0, 28303.0, 2950.0, 16098.0, 75.0, 0, 0, 0, 0], "Jul1": [0, 0, 0, 0, 0, 1200.0, 0, 3000.0, 730.0, 5086.0, 9535.0, 14732.0, 43334.0, 4360.0], "Jul2": [0, 0, 0, 500.0, 0, 0, 750.0, 3410.0, 3580.0, 8105.0, 6570.0, 15686.0, 26306.0, 16242.0]}, "2027": {"Feb": [0, 2400.0, 2000.0, 5810.0, 5065.0, 12386.0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr": [0, 0, 0, 1300.0, 4732.0, 3825.0, 0, 0, 0, 0, 0, 0, 0, 0], "Apr RBTV": [0, 0, 0, 0, 0.0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul1": [0, 0, 0, 0, 1300.0, 3200.0, 0, 0, 0, 0, 0, 0, 0, 0], "Jul2": [0, 0, 500.0, 1950.0, 650.0, 1100.0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "flowShape": {"Feb": [0.0, 0.0, 0.4, 1.0, 8.5, 17.4, 36.5, 21.7, 14.3, 0.1, 0.0, 0.1, 0.1, 0.0], "Apr": [0.0, 0.0, 0.0, 1.1, 3.7, 6.8, 11.1, 11.5, 20.2, 24.5, 19.8, 0.6, 0.6, 0.1], "Apr RBTV": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.0, 6.4, 27.3, 35.6, 22.3, 0.0, 0.3, 0.0], "Jul1": [0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.5, 2.0, 7.0, 7.0, 7.9, 22.5, 22.9, 29.7], "Jul2": [0.0, 0.0, 0.0, 0.0, 0.1, 1.1, 1.6, 2.5, 3.4, 3.7, 8.8, 23.4, 24.9, 30.4]}, "funnel": {"2024": {"visits": [483, 582, 645, 1412, 2138, 928, 1095, 1488, 1651, 1364, 1184, 1250, 687], "impressions": [9, 33, 33, 72, 54, 36, 61, 60, 45, 0, 0, 0, 0], "submissions": [1, 9, 7, 26, 16, 11, 22, 17, 23, 16, 20, 25, 0]}, "2025": {"visits": [687, 1018, 680, 1049, 1009, 1051, 793, 1167, 777, 812, 761, 794, 897], "impressions": [0, null, null, null, null, 103, 243, 154, 141, 118, 106, 60, 60], "submissions": [6, 13, 14, 16, 24, 10, 9, 25, 13, 7, 9, 9, 3]}, "2026": {"visits": [637, 735, 514, 572, 2076, 1101, 958, 1048, 665, 805, 372, 520, 331], "impressions": [35, 70, 63, 237, 183, 68, 68, 116, 123, 166, 701, 147, 37], "submissions": [4, 14, 4, 18, 15, 12, 13, 19, 14, 23, 14, 6, 6]}, "2027": {"visits": [331, 517, 365, 480, 820, 495, null, null, null, null, null, null, null], "impressions": [37, 1411, 40, 37, 40, 28, null, null, null, null, null, null, null], "submissions": [6, 7, 8, 4, 12, 5, null, null, null, null, null, null, null]}}, "plan": {"2027": {"Feb": {"target": 33, "monthly": [1, 2, 5, 7, 7, 7, 4, 0, 0, 0, 0, 0, 0, 0]}, "Apr": {"target": 25, "monthly": [0, 0, 0, 1, 8, 8, 4, 2, 2, 0, 0, 0, 0, 0]}, "Jul": {"target": 40, "monthly": [0, 0, 0, 1, 2, 3, 4, 6, 6, 6, 8, 4, 0, 0]}}}};
 
 
 // ---------- Current-season settings (update these on each refresh) ----------
@@ -353,23 +376,59 @@ function pctFlag(cur, prev){
   return `<span class="flag flag-alert">${pct}%</span>`;
 }
 
-// ---------- KPI cards ----------
+// ---------- KPI cards (hierarchical: all trips, key trips, tentative/partner) ----------
+// Trip date as a season-month index: once LAST_IDX reaches it, the trip is complete and its card shrinks.
+const KEY_TRIPS = [{cat:'Feb', idx:8, color:'#182f8c'}, {cat:'Apr', idx:10, color:'#259717'}, {cat:'Jul', idx:13, color:'#ff7300'}];
+const MINOR_TRIPS = [{cat:'Mar', note:'tentative'}, {cat:'Apr RBTV', note:'partner cohort'}, {cat:'PHL College', note:'tentative'}, {cat:'PHL HS', note:'tentative'}];
+function cohasset(season){ return ((RAW.signups[season].cohasset||{}).Apr) || ZEROS14; }
+// Like-for-like monthly series: drops the every-other-year Cohasset group from Apr (and All)
+function sigMonthlyLfl(season, cat){
+  const m = sigMonthly(season, cat);
+  if(cat!=='Apr' && cat!=='All') return m;
+  const c = cohasset(season); return m.map((v,i)=>v-(c[i]||0));
+}
+function planTo(cat, idx){ const p = RAW.plan[CUR] && RAW.plan[CUR][cat]; return p ? sumTo(p.monthly, idx) : null; }
 const kpiWrap = document.getElementById('kpiCards');
-const catColors = {All:'#1a1a2e', Feb:'#182f8c', Mar:'#8e44ad', Apr:'#259717', 'Apr RBTV':'#f7ca09', Jul:'#ff7300', 'PHL College':'#8ca8d6', 'PHL HS':'#8ca8d6'};
-['All'].concat(TRIPS[CUR]).forEach(cat=>{
-  const cur = sumTo(sigMonthly(CUR,cat), 13) + sigUndated(CUR,cat);
-  const prevSame = sumTo(sigMonthly(PREV,cat), LAST_IDX);
-  const prevFull = sumTo(sigMonthly(PREV,cat), 13) + sigUndated(PREV,cat);
-  const isNew = cat.startsWith('PHL');
-  const sub = isNew
-    ? 'New trip for 2027 · no sign-ups yet'
-    : `vs ${prevSame} at this point in ${PREV} ${pctFlag(cur, prevSame)}<br>${PREV} full season: ${prevFull}`;
-  const div = document.createElement('div');
-  div.className = 'card';
-  div.style.borderTopColor = catColors[cat];
-  div.innerHTML = `<div class="card-label">${cat==='All' ? 'All trips' : TRIP_LABELS[cat]}</div><div class="card-val">${cur}</div><div class="card-sub">${sub}</div>`;
-  kpiWrap.appendChild(div);
-});
+(()=>{
+  const curAll = sumTo(sigMonthly(CUR,'All'),13) + sigUndated(CUR,'All');
+  const prevAll = sumTo(sigMonthly(PREV,'All'), LAST_IDX);
+  const prevAllLfl = sumTo(sigMonthlyLfl(PREV,'All'), LAST_IDX);
+  const keyCur = KEY_TRIPS.reduce((a,t)=>a+sumTo(sigMonthly(CUR,t.cat),13),0);
+  const keyTarget = KEY_TRIPS.reduce((a,t)=>a+RAW.plan[CUR][t.cat].target,0);
+  const keyPlan = KEY_TRIPS.reduce((a,t)=>a+planTo(t.cat,LAST_IDX),0);
+  let h = `<div class="kpi-all"><div><div class="lbl">All trips, ${CUR} season to date</div><div class="big">${curAll}</div></div>`+
+    `<div class="lbl">vs ${prevAllLfl} at this point in ${PREV}, like-for-like ${pctFlag(curAll, prevAllLfl)}<br>(${prevAll} including the ${PREV} Cohasset group)</div>`+
+    `<div class="lbl">Key trips (Feb, Apr, Jul): <strong style="color:#fff">${keyCur} of ${keyTarget}</strong> target<br>Plan to date: ${keyPlan}</div></div>`;
+  const status = t => LAST_IDX >= t.idx ? 'done' : 'open';
+  const open = KEY_TRIPS.filter(t=>status(t)==='open'), done = KEY_TRIPS.filter(t=>status(t)==='done');
+  const nextCat = open.length ? open[0].cat : null;
+  h += '<div class="hero">' + open.concat(done).map(t=>{
+    const cur = sumTo(sigMonthly(CUR,t.cat),13);
+    const p = RAW.plan[CUR][t.cat], ptd = planTo(t.cat, LAST_IDX);
+    const isApr = t.cat==='Apr';
+    const prevSame = sumTo((isApr ? sigMonthlyLfl : sigMonthly)(PREV,t.cat), LAST_IDX);
+    const prevFull = sumTo((isApr ? sigMonthlyLfl : sigMonthly)(PREV,t.cat), 13) + (isApr ? 0 : sigUndated(PREV,t.cat));
+    const st = status(t), isNext = t.cat===nextCat;
+    const badge = st==='done' ? '<span class="badge b-done">Complete</span>' : isNext ? '<span class="badge b-next">Next trip</span>' : '<span class="badge b-open">Recruiting</span>';
+    const diff = cur - ptd;
+    const vsPlan = st==='done' ? `Final: ${cur} of ${p.target} target` : `Plan to date: ${ptd} · ${diff>=0 ? 'ahead by '+diff : 'behind by '+(-diff)}`;
+    return `<div class="hcard ${st} ${isNext?'next':''}" style="border-top-color:${t.color}">`+
+      `<div class="top"><span class="name">${TRIP_LABELS[t.cat]}</span>${badge}</div>`+
+      `<div><span class="val">${cur}</span><span class="of">of ${p.target} target</span></div>`+
+      `<div class="bar"><i style="width:${Math.min(100,cur/p.target*100)}%;background:${t.color}"></i>`+
+      (st==='done' ? '' : `<b style="left:${Math.min(100,ptd/p.target*100)}%" title="Plan to date"></b>`)+`</div>`+
+      `<div class="line">${vsPlan}</div>`+
+      (st==='done' ? '' : `<div class="line">vs ${prevSame} at this point in ${PREV}${isApr?' (excl. Cohasset)':''} ${pctFlag(cur, prevSame)}</div>`)+
+      `<div class="line">${PREV} full season: ${prevFull}${isApr?' excl. Cohasset ('+(sumTo(sigMonthly(PREV,'Apr'),13))+' incl.)':''}</div>`+
+      `</div>`;
+  }).join('') + '</div>';
+  h += '<div class="minor-h">Tentative and partner trips</div><div class="minor">' + MINOR_TRIPS.filter(t=>TRIPS[CUR].includes(t.cat)).map(t=>{
+    const cur = sumTo(sigMonthly(CUR,t.cat),13) + sigUndated(CUR,t.cat);
+    return `<span class="chip">${TRIP_LABELS[t.cat]}: <strong>${cur}</strong> · ${t.note}</span>`;
+  }).join('') + '</div>';
+  kpiWrap.className = '';
+  kpiWrap.innerHTML = h;
+})();
 
 // ---------- Sign-up pacing chart ----------
 let signupChart;
@@ -380,12 +439,14 @@ function buildSignupChart(cat){
     {label:PREV, data:cumPrev, borderColor:'#182f8c', backgroundColor:'rgba(24,47,140,.06)', fill:true, tension:.35, pointRadius:4, borderWidth:2},
     {label:CUR, data:cumCur, borderColor:'#259717', backgroundColor:'rgba(37,151,23,.06)', fill:true, tension:.35, pointRadius:4, borderWidth:2}
   ];
+  if(cat==='Apr'||cat==='All') datasets.splice(1,0,{label:PREV+' excl. Cohasset', data:cum(sigMonthlyLfl(PREV,cat)), borderColor:'#182f8c', borderDash:[5,4], backgroundColor:'rgba(0,0,0,0)', fill:false, tension:.35, pointRadius:2, borderWidth:1.5});
   const curTot = cumCur[LAST_IDX] + sigUndated(CUR,cat);
   const prevFull = cumPrev[13] + sigUndated(PREV,cat);
   const undPrev = sigUndated(PREV,cat);
   document.getElementById('signupNote').textContent =
     `${CUR} to date (through ${LATEST_LABEL}): ${curTot} vs ${cumPrev[LAST_IDX]} at the same point in ${PREV}, and ${prevFull} for the full ${PREV} season.` +
     (undPrev ? ` ${undPrev} ${PREV} sign-up(s) in this view have no application date and aren't in the ${PREV} pacing line, but are in the full-season total.` : '') +
+    ((cat==='Apr'||cat==='All') ? ` Dashed line: ${PREV} without the Cohasset group (${sumTo(cohasset(PREV),13)} April sign-ups), which travels every other year and isn't on the ${CUR} trip; ${sumTo(sigMonthlyLfl(PREV,cat),LAST_IDX)} at this point on that basis.` : '') +
     ((cat==='Jul'||cat==='All') ? ` ${CUR} July sign-ups combine the GUA (Trip 1) and HON (Trip 2) trips.` : '') +
     ((cat==='Mar'||cat==='All') ? ` March is a new trip for ${CUR}; the ${PREV} March trip was cancelled, so there's no like-for-like comparison.` : '');
   if(signupChart){ signupChart.data.datasets = datasets; signupChart.update(); return; }
