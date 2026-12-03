@@ -72,6 +72,20 @@ h1,h2,h3,.sec-title{font-family:'Montserrat',sans-serif}
 .minor{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:12px;border:1px dashed #cfd3dc;border-radius:16px;padding:4px 12px;color:var(--text-muted);background:var(--bg)}
 .chip strong{color:var(--text);font-family:'Montserrat',sans-serif}
+
+.who-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.who-grid{grid-template-columns:minmax(0,1fr)}}
+.who-h{font:600 13px 'Montserrat',sans-serif;margin-bottom:8px}
+.who-t td,.who-t th{padding:5px 8px}.who-t tr.tot td{font-weight:600;border-top:1px solid var(--border)}
+.who-t tr.muted td{color:var(--text-muted)}
+.rrow{display:grid;grid-template-columns:90px minmax(0,1fr) 52px;align-items:center;gap:8px;margin:10px 0}
+.rrow .nm{font:600 12px 'Montserrat',sans-serif}
+.rbars{position:relative}
+.rb{height:9px;border-radius:3px;margin:3px 0}
+.rmark{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1a1a2e}
+.rpct{font:600 14px 'Montserrat',sans-serif;text-align:right;color:#259717}
+.rsub{font-size:11px;color:var(--text-muted);grid-column:2/4;margin-top:-6px}
+
 footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
 </style>
 </head>
@@ -109,6 +123,27 @@ footer{text-align:center;padding:20px;font-size:11px;color:var(--text-muted)}
   </div>
   <div class="chart-wrap" style="height:260px"><canvas id="chartSignups"></canvas></div>
   <div id="signupNote" class="note"></div>
+</div>
+
+<!-- Who is signing up: schools and returning travelers -->
+<div class="section" id="whoSection">
+  <div class="sec-title">Who's signing up: schools and returning travelers (2027 vs 2026)</div>
+  <div class="who-grid">
+    <div>
+      <div class="who-h">Sign-ups by school</div>
+      <table class="data-table who-t" id="schoolTable"></table>
+    </div>
+    <div>
+      <div class="who-h">Returning travelers, share of sign-ups</div>
+      <div class="legend" style="margin-bottom:6px">
+        <span><span class="leg-sq" style="background:#c3c2b7"></span>2026 through Nov</span>
+        <span><span class="leg-sq" style="background:#259717"></span>2027 through Nov</span>
+        <span><span style="width:2px;height:12px;background:#1a1a2e;display:inline-block"></span>2026 full season</span>
+      </div>
+      <div id="repeatRows"></div>
+    </div>
+  </div>
+  <p class="note" id="whoNote"></p>
 </div>
 
 <!-- Funnel -->
@@ -748,6 +783,50 @@ SPLIT_CATS.forEach(cat=>{
   s.innerHTML = `<span class="leg-sq" style="background:${splitCatColors[cat]}"></span>${cat}`;
   flowLegend.appendChild(s);
 });
+
+// ---------- Who is signing up (school mix and returning travelers; update monthly) ----------
+const WHO = {
+  schools: [ // [name, 2026 full season, 2026 through Nov, 2027 through Nov (board slide), note]
+    ['Needham',29,17,14,'Feb 7, Apr 4, Jul 3'],
+    ['Cohasset',20,13,0,'off-year (every other year)'],
+    ['Lauralton',7,3,8,'all Feb; 1 student also applied for Jul'],
+    ['Hingham',5,5,8,''],
+    ['Brookline',8,8,8,''],
+    ['Woodward',0,0,4,'new, all Jul'],
+    ['Winchester',3,2,3,''],
+    ['Algonquin',4,2,2,''],
+    ['Ursuline',3,0,2,''],
+    ['Other schools',39,4,8,'8 schools, 1 each']
+  ],
+  repeat: { // [returning, total]
+    Feb:{full26:[8,31], ytd26:[6,25], ytd27:[15,28]},
+    Apr:{full26:[5,42], ytd26:[4,25], ytd27:[3,10]},
+    Jul:{full26:[11,40], ytd26:[1,2], ytd27:[6,12]},
+    All:{full26:[25,118], ytd26:[12,54], ytd27:[24,50]}
+  }
+};
+{
+  const pct=a=>Math.round(a[0]/a[1]*100);
+  let t='<tr><th>School</th><th style="text-align:right">2026 full season</th><th style="text-align:right">2026 thru Nov</th><th style="text-align:right">2027 thru Nov</th><th style="text-align:right">Change</th></tr>';
+  let s=[0,0,0];
+  WHO.schools.forEach(r=>{
+    s[0]+=r[1];s[1]+=r[2];s[2]+=r[3];
+    const d=r[3]-r[2];
+    const chg = d===0?'<span style="color:var(--text-muted)">same</span>':`<span class="flag ${d>0?'flag-ok':'flag-warn'}">${d>0?'+':''}${d}</span>`;
+    t+=`<tr class="${r[0]==='Cohasset'?'muted':''}"><td>${r[0]}${r[4]?`<div style="font-size:11px;color:var(--text-muted)">${r[4]}</div>`:''}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num"><strong>${r[3]}</strong></td><td class="num">${chg}</td></tr>`;
+  });
+  t+=`<tr class="tot"><td>Total</td><td class="num">${s[0]}</td><td class="num">${s[1]}</td><td class="num">${s[2]}</td><td class="num">${s[2]-s[1]>=0?'+':''}${s[2]-s[1]}</td></tr>`;
+  document.getElementById('schoolTable').innerHTML=t;
+  const lbl={Feb:'Feb (PAN)',Apr:'Apr (HON)',Jul:'Jul (GUA + HON)',All:'All three'};
+  document.getElementById('repeatRows').innerHTML=Object.entries(WHO.repeat).map(([k,v])=>{
+    const f=pct(v.full26), y6=pct(v.ytd26), y7=pct(v.ytd27);
+    return `<div class="rrow"${k==='All'?' style="border-top:1px solid var(--border);padding-top:10px"':''}><span class="nm">${lbl[k]}</span>
+      <div class="rbars">${v.ytd26[1]<5?'<div class="rb" style="width:0"></div>':`<div class="rb" style="width:${y6}%;background:#c3c2b7"></div>`}<div class="rb" style="width:${y7}%;background:#259717"></div><span class="rmark" style="left:${f}%"></span></div>
+      <span class="rpct">${y7}%</span>
+      <span class="rsub">${v.ytd27[0]} of ${v.ytd27[1]} in 2027 · 2026: ${v.ytd26[1]<5?`only ${v.ytd26[1]} sign-ups at this point`:`${y6}% at this point (${v.ytd26[0]} of ${v.ytd26[1]})`}, ${f}% full season</span></div>`;
+  }).join('');
+  document.getElementById('whoNote').textContent='2027 school counts come from the November board slide (online and offline sign-ups); each student is counted once (one Lauralton student applied for both Feb and Jul). 2026 counts come from the 2026 roster, excluding RBTV. Returning-traveler shares for 2027 use the 50 online applications, since offline sign-ups have no names. Returning means the name appears on the previous season\'s roster (2025 and 2026 rosters only), so both years look back the same way; 5 more 2027 applicants say on the form that they have traveled before, which would put 2027 at up to 58%.';
+}
 
 // =====================================================================
 // TAB SWITCHING
